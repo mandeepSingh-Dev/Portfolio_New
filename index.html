@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Portilo — Madhu</title>
+  <title>Mandeep Singh — Senior Android Engineer</title>
+  <meta name="description" content="Mandeep Singh — Senior Android Engineer building scalable, reliable, production-ready apps with Kotlin, Jetpack Compose, BLE, real-time systems and offline-first architecture."/>
+  <meta property="og:title" content="Mandeep Singh — Senior Android Engineer"/>
+  <meta property="og:description" content="Case studies, engineering lab and 16 production Android projects."/>
+  <meta name="theme-color" content="#111111"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1317,9 +1321,10 @@
     .sd-2 { transition-delay: 0.12s !important; }
     .sd-3 { transition-delay: 0.20s !important; }
     .sd-4 { transition-delay: 0.28s !important; }
-      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 1100px) {
       .exp-grid { grid-template-columns: 1fr; }
-    
+    }
+
     @media (max-width: 768px) {
       .hero { grid-template-columns: 1fr; }
       .hero-left { padding: 60px 30px; border-right: none; border-bottom: 1px solid var(--border); }
@@ -1336,6 +1341,377 @@
       .filter-bar { gap: 6px; }
       .site-footer { padding: 40px 24px 60px; flex-direction: column; align-items: flex-start; gap: 28px; }
     }
+
+    /* ═══════════════════════════════════════════════
+       V2 ADDITIONS — senior-engineer portfolio layer
+    ═══════════════════════════════════════════════ */
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    ::selection { background: rgba(230,60,47,.45); color: #fff; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid #ff7a5c; outline-offset: 3px; }
+
+    /* NAV LINKS */
+    .nav-links { display: flex; gap: 2px; align-items: center; }
+    .nav-links a {
+      font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; padding: 8px 11px; border-radius: 6px;
+      transition: color .2s, background .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #fff; background: var(--surface); }
+    .nav-toggle {
+      display: none; width: 38px; height: 38px; border: 1px solid var(--border); border-radius: 8px;
+      background: transparent; cursor: pointer; align-items: center; justify-content: center; color: #fff;
+    }
+    .nav-toggle svg { width: 18px; height: 18px; }
+
+    /* HERO additions */
+    .hero-lead { max-width: 540px; font-size: 1.02rem; line-height: 1.75; color: #cdcdcd; margin-top: 28px; font-weight: 300; }
+    .hero-lead strong { color: #fff; font-weight: 500; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn-primary, .btn-ghost {
+      font-family: 'Space Mono', monospace; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+      text-decoration: none; padding: 13px 24px; border-radius: 6px; transition: all .2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary { background: #fff; color: #111; font-weight: 700; border: 1px solid #fff; }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-2px); }
+    .btn-ghost { border: 1px solid var(--border); color: #fff; }
+    .btn-ghost:hover { border-color: var(--muted); background: var(--surface); transform: translateY(-2px); }
+    .hero-spec { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-spec span { font-family: 'Space Mono', monospace; font-size: .6rem; letter-spacing: .08em; color: var(--muted); border: 1px solid var(--border); padding: 5px 11px; border-radius: 100px; }
+
+    /* GENERIC SECTION */
+    .psec { padding: 110px 60px; position: relative; border-top: 1px solid var(--border); overflow: hidden; }
+    .psec::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    .psec > * { position: relative; }
+    .psec.tint-r { background-image: radial-gradient(ellipse at 85% 20%, rgba(230,60,47,.05), transparent 55%); }
+    .psec.tint-v { background-image: radial-gradient(ellipse at 10% 30%, rgba(127,82,255,.06), transparent 55%); }
+    .psec.tint-b { background-image: radial-gradient(ellipse at 70% 60%, rgba(0,180,255,.05), transparent 55%); }
+    .sec-intro { max-width: 640px; color: var(--muted); font-size: .92rem; line-height: 1.8; margin: -14px 0 44px; }
+    .sub-head { font-family: 'Space Mono', monospace; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 64px 0 22px; display: flex; align-items: center; gap: 14px; }
+    .sub-head::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .sub-head b { color: var(--accent); font-weight: 400; }
+
+    /* STATS */
+    .stats-band { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); background: #0e0e0e; }
+    .stat { padding: 44px 40px; border-right: 1px solid var(--border); position: relative; overflow: hidden; }
+    .stat:last-child { border-right: none; }
+    .stat::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: linear-gradient(90deg, var(--accent), transparent); transition: width .8s ease; }
+    .stat.sr-done::after { width: 100%; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.2rem, 6vw, 5rem); line-height: 1; background: linear-gradient(135deg, #fff, #e63c2f); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .stat-lbl { font-family: 'Space Mono', monospace; font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: start; }
+    .about-text p { color: #bdbdbd; line-height: 1.85; font-size: .97rem; margin-bottom: 18px; font-weight: 300; }
+    .about-text p strong { color: #fff; font-weight: 500; }
+    .domain-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .domain-list div { border: 1px solid var(--border); background: var(--surface); padding: 14px 16px; font-size: .78rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; transition: border-color .25s, color .25s; }
+    .domain-list div:hover { border-color: rgba(230,60,47,.5); color: #fff; }
+    .domain-list em { font-style: normal; font-family: 'Space Mono', monospace; font-size: .58rem; letter-spacing: .1em; color: var(--accent); text-transform: uppercase; }
+
+    /* EXPERTISE */
+    .xgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .xcard { --c: #e63c2f; border: 1px solid var(--border); background: linear-gradient(135deg, #1b1b1b, #151515); padding: 34px 32px 36px; position: relative; overflow: hidden; transition: border-color .3s, transform .3s, box-shadow .3s; }
+    .xcard::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--c); transition: height .4s; }
+    .xcard:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 8px 40px color-mix(in srgb, var(--c) 10%, transparent); }
+    .xcard:hover::before { height: 100%; }
+    .xicon { width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); margin-bottom: 18px; }
+    .xicon svg { width: 18px; height: 18px; stroke: var(--c); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .xcard h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; letter-spacing: .04em; font-weight: 400; margin-bottom: 4px; }
+    .xcard .xtag { font-size: .78rem; color: var(--muted); margin-bottom: 18px; line-height: 1.5; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: .7rem; padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); background: rgba(255,255,255,.02); transition: all .22s; }
+    .xcard:hover .chip { border-color: color-mix(in srgb, var(--c) 30%, var(--border)); }
+    .chip:hover { color: #fff; background: color-mix(in srgb, var(--c, #e63c2f) 10%, transparent); }
+
+    /* MODERN ANDROID ROADMAP */
+    .roadmap { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin: 10px 0 14px; }
+    .rm-step { font-family: 'Space Mono', monospace; font-size: .7rem; letter-spacing: .04em; padding: 14px 20px; border: 1px solid var(--border); background: var(--surface); color: #ddd; position: relative; }
+    .rm-step:nth-child(odd) { border-color: rgba(230,60,47,.35); }
+    .rm-arrow { color: var(--accent); padding: 0 8px; font-family: 'Space Mono', monospace; }
+    .rm-note { color: var(--muted); font-size: .88rem; }
+
+    /* CASE STUDY CARDS */
+    .cs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .cs-card { --c: #e63c2f; text-align: left; font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--border); background: linear-gradient(135deg, #1c1c1c, #141414); padding: 38px 34px 34px; position: relative; overflow: hidden; display: flex; flex-direction: column; transition: border-color .3s, transform .3s, box-shadow .3s; }
+    .cs-card::before { content: ''; position: absolute; width: 280px; height: 280px; border-radius: 50%; top: -100px; right: -100px; background: radial-gradient(circle, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%); opacity: 0; transition: opacity .5s; }
+    .cs-card:hover { border-color: color-mix(in srgb, var(--c) 60%, transparent); transform: translateY(-4px); box-shadow: 0 14px 50px color-mix(in srgb, var(--c) 12%, transparent); }
+    .cs-card:hover::before { opacity: 1; }
+    .cs-no { font-family: 'Space Mono', monospace; font-size: .62rem; color: var(--c); letter-spacing: .14em; margin-bottom: 18px; }
+    .cs-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; font-weight: 400; letter-spacing: .03em; line-height: 1; }
+    .cs-sub { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--c); margin: 6px 0 18px; }
+    .cs-card p { font-size: .83rem; line-height: 1.75; color: var(--muted); margin-bottom: 22px; }
+    .cs-shows { font-family: 'Space Mono', monospace; font-size: .56rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+    .cs-card .chips { margin-bottom: 28px; }
+    .cs-open { margin-top: auto; font-family: 'Space Mono', monospace; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: #fff; display: inline-flex; gap: 10px; align-items: center; }
+    .cs-open i { font-style: normal; transition: transform .25s; color: var(--c); }
+    .cs-card:hover .cs-open i { transform: translateX(6px); }
+    .case-link { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 0 0; font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .06em; padding: 7px 14px; border-radius: 6px; border: 1px solid rgba(230,60,47,.4); background: rgba(230,60,47,.08); color: #ff9a85; cursor: pointer; transition: all .2s; }
+    .case-link:hover { background: rgba(230,60,47,.2); color: #fff; transform: translateY(-2px); }
+
+    /* MODAL (case-study detail) */
+    .modal { position: fixed; inset: 0; z-index: 3000; background: rgba(5,5,5,.86); backdrop-filter: blur(8px); overflow-y: auto; display: none; padding: 40px 20px; }
+    .modal.open { display: block; animation: modalIn .35s ease both; }
+    @keyframes modalIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal-panel { --c: #e63c2f; max-width: 1040px; margin: 0 auto; background: #121212; border: 1px solid var(--border); position: relative; animation: panelIn .45s ease both; }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+    .modal-panel::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--c), transparent); }
+    .modal-close { position: sticky; top: 14px; float: right; margin: 14px 14px 0 0; z-index: 5; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: #1a1a1a; color: #fff; cursor: pointer; font-size: 1.2rem; transition: all .2s; }
+    .modal-close:hover { background: var(--accent); border-color: var(--accent); }
+    .m-head { padding: 56px 56px 36px; border-bottom: 1px solid var(--border); }
+    .m-kicker { font-family: 'Space Mono', monospace; font-size: .64rem; color: var(--c); letter-spacing: .16em; text-transform: uppercase; }
+    .m-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 8vw, 5.4rem); line-height: .95; font-weight: 400; margin: 10px 0 8px; }
+    .m-tag { color: var(--muted); font-size: 1.02rem; font-weight: 300; }
+    .m-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 30px; }
+    .m-meta div { border: 1px solid var(--border); padding: 14px 18px; background: #161616; }
+    .m-meta em { font-style: normal; display: block; font-family: 'Space Mono', monospace; font-size: .55rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+    .m-meta span { font-size: .84rem; color: #ddd; }
+    .m-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+    .m-body { padding: 8px 56px 56px; }
+    .m-sec { padding-top: 40px; }
+    .m-sec h4 { font-family: 'Space Mono', monospace; font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--c); font-weight: 400; margin-bottom: 16px; display: flex; gap: 12px; align-items: center; }
+    .m-sec h4::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .m-sec p { color: #c4c4c4; line-height: 1.85; font-size: .95rem; font-weight: 300; }
+    .m-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+    .m-list li { position: relative; padding-left: 18px; color: #c4c4c4; font-size: .88rem; line-height: 1.6; }
+    .m-list li::before { content: ''; position: absolute; left: 0; top: 11px; width: 8px; height: 1px; background: var(--c); }
+    .m-list.one { grid-template-columns: 1fr; }
+    .m-q { display: grid; gap: 2px; }
+    .m-q div { border: 1px solid var(--border); background: #161616; padding: 16px 20px; font-size: .9rem; color: #ddd; line-height: 1.6; display: flex; gap: 14px; }
+    .m-q div b { font-family: 'Space Mono', monospace; font-weight: 400; color: var(--c); font-size: .7rem; padding-top: 3px; }
+    .m-decisions { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .m-decisions div { border: 1px solid var(--border); background: #161616; padding: 20px 22px; }
+    .m-decisions h5 { font-size: .9rem; font-weight: 500; margin-bottom: 8px; color: #fff; }
+    .m-decisions h5 span { color: var(--c); font-family: 'Space Mono', monospace; font-size: .62rem; margin-right: 8px; }
+    .m-decisions p { font-size: .82rem; line-height: 1.7; }
+    .m-note { margin-top: 36px; font-family: 'Space Mono', monospace; font-size: .6rem; color: var(--dim); letter-spacing: .06em; line-height: 1.7; border-top: 1px dashed var(--border); padding-top: 18px; }
+
+    /* FLOW DIAGRAMS (architecture) */
+    .flow { display: flex; flex-direction: column; align-items: center; gap: 0; padding: 26px 16px; border: 1px solid var(--border); background: #0e0e0e; background-image: radial-gradient(circle, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 22px 22px; }
+    .flow-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .flow-node { --c: #e63c2f; font-family: 'Space Mono', monospace; font-size: .7rem; letter-spacing: .04em; padding: 11px 20px; border: 1px solid color-mix(in srgb, var(--c) 45%, var(--border)); background: color-mix(in srgb, var(--c) 8%, #131313); color: #eee; border-radius: 6px; text-align: center; min-width: 150px; opacity: 0; transform: translateY(8px); animation: nodeIn .5s ease forwards; }
+    .flow-node small { display: block; font-size: .56rem; color: var(--muted); letter-spacing: .06em; margin-top: 3px; }
+    .flow-arrow { height: 22px; width: 1px; background: linear-gradient(var(--accent), rgba(230,60,47,.2)); position: relative; margin: 2px 0; }
+    .flow-arrow::after { content: ''; position: absolute; bottom: -1px; left: -3px; border: 3.5px solid transparent; border-top: 5px solid var(--accent); }
+    @keyframes nodeIn { to { opacity: 1; transform: none; } }
+
+    /* LAB */
+    .lab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+    .lab-card { --c: #e63c2f; border: 1px solid var(--border); background: linear-gradient(135deg, #1b1b1b, #141414); padding: 34px 34px 32px; position: relative; overflow: hidden; transition: border-color .3s; }
+    .lab-card:hover { border-color: color-mix(in srgb, var(--c) 40%, var(--border)); }
+    .lab-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--c), transparent); }
+    .lab-card.wide { grid-column: 1 / -1; }
+    .lab-k { font-family: 'Space Mono', monospace; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+    .lab-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; font-weight: 400; letter-spacing: .04em; margin: 6px 0 8px; }
+    .lab-card > p { font-size: .82rem; line-height: 1.7; color: var(--muted); margin-bottom: 20px; }
+    .lab-ps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .lab-ps div { font-size: .76rem; line-height: 1.6; color: #bbb; border-left: 2px solid var(--c); padding-left: 12px; }
+    .lab-ps b { display: block; font-family: 'Space Mono', monospace; font-weight: 400; font-size: .56rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 3px; }
+    .demo { border: 1px solid var(--border); background: #0d0d0d; padding: 18px; margin-bottom: 14px; }
+    .demo-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .demo input[type=text] { flex: 1; min-width: 160px; background: #151515; border: 1px solid var(--border); color: #fff; padding: 10px 14px; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: .85rem; }
+    .demo input[type=text]:focus { outline: none; border-color: var(--c); }
+    .dbtn { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; padding: 9px 14px; border: 1px solid var(--border); background: #181818; color: #ddd; border-radius: 6px; cursor: pointer; transition: all .2s; }
+    .dbtn:hover:not(:disabled) { border-color: var(--c); color: #fff; background: color-mix(in srgb, var(--c) 12%, #181818); }
+    .dbtn:disabled { opacity: .35; cursor: not-allowed; }
+    .dbtn.on { background: color-mix(in srgb, var(--c) 22%, #181818); border-color: var(--c); color: #fff; }
+    .meters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .meter { border: 1px solid var(--border); padding: 10px 14px; background: #121212; }
+    .meter b { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 2rem; line-height: 1; display: block; }
+    .meter span { font-family: 'Space Mono', monospace; font-size: .56rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .meter.good b { color: #4ade80; } .meter.bad b { color: #ff7a5c; }
+    .log { font-family: 'Space Mono', monospace; font-size: .62rem; line-height: 1.8; color: #8a8a8a; background: #090909; border: 1px solid var(--border); padding: 10px 12px; height: 130px; overflow-y: auto; }
+    .log .t { color: #555; } .log .ok { color: #4ade80; } .log .warn { color: #ffcc00; } .log .err { color: #ff7a5c; } .log .info { color: #00B4FF; }
+    .state-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 100px; border: 1px solid var(--border); font-family: 'Space Mono', monospace; font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; }
+    .state-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
+    .state-pill.s-idle i { background: #777; }
+    .state-pill.s-scan i, .state-pill.s-conn i, .state-pill.s-reconn i { background: #ffcc00; animation: pulse 1s infinite; }
+    .state-pill.s-ok i { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+    .state-pill.s-fail i { background: #ff7a5c; }
+    .sm { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; font-family: 'Space Mono', monospace; font-size: .58rem; color: var(--dim); }
+    .sm span { padding: 4px 9px; border: 1px solid var(--border); border-radius: 4px; transition: all .25s; }
+    .sm span.cur { color: #fff; border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); }
+    .queue { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; margin-bottom: 12px; }
+    .qitem { font-size: .7rem; padding: 5px 10px; border-radius: 4px; border: 1px solid var(--border); background: #151515; color: #ccc; }
+    .qitem.pending { border-color: #ffcc00; color: #ffcc00; } .qitem.synced { border-color: #4ade80; color: #4ade80; }
+    .stepper { display: grid; gap: 4px; }
+    .step { display: flex; gap: 14px; padding: 11px 14px; border: 1px solid var(--border); background: #121212; font-size: .78rem; color: var(--dim); transition: all .3s; align-items: baseline; }
+    .step b { font-family: 'Space Mono', monospace; font-weight: 400; font-size: .64rem; min-width: 150px; }
+    .step.done { color: #9a9a9a; border-color: #2a2a2a; } .step.cur { color: #fff; border-color: var(--c); background: color-mix(in srgb, var(--c) 10%, #121212); }
+    details.snippet { margin-top: 4px; }
+    details.snippet summary { cursor: pointer; font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 8px 0; list-style: none; }
+    details.snippet summary::before { content: '＋ '; color: var(--c); } details.snippet[open] summary::before { content: '－ '; }
+    details.snippet summary:hover { color: #fff; }
+    pre.code { font-family: 'Space Mono', monospace; font-size: .66rem; line-height: 1.75; background: #090909; border: 1px solid var(--border); padding: 16px 18px; overflow-x: auto; color: #c9c9c9; margin-top: 6px; white-space: pre; tab-size: 2; }
+    pre.code .k { color: #c792ea; } pre.code .s { color: #a5e075; } pre.code .c { color: #5c6370; font-style: italic; } pre.code .f { color: #61afef; } pre.code .n { color: #f78c6c; }
+
+    /* ARCH PLAYGROUND */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .arch-wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2px; }
+    .arch-info { border: 1px solid var(--border); background: #151515; padding: 34px; }
+    .arch-info h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 2rem; letter-spacing: .04em; margin-bottom: 10px; }
+    .arch-info p { color: var(--muted); font-size: .86rem; line-height: 1.8; margin-bottom: 18px; }
+    .arch-info ul { list-style: none; display: grid; gap: 8px; }
+    .arch-info li { font-size: .8rem; color: #bbb; padding-left: 16px; position: relative; line-height: 1.6; }
+    .arch-info li::before { content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 1px; background: var(--accent); }
+    .arch-info li b { color: #fff; font-weight: 500; }
+
+    /* PROBLEMS */
+    .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .pcard { --c: #e63c2f; border: 1px solid var(--border); background: linear-gradient(135deg, #1b1b1b, #141414); padding: 32px 30px; position: relative; overflow: hidden; transition: border-color .3s; }
+    .pcard:hover { border-color: color-mix(in srgb, var(--c) 50%, transparent); }
+    .pcard::after { content: ''; position: absolute; left: 0; top: 0; width: 3px; height: 0; background: var(--c); transition: height .4s; }
+    .pcard:hover::after { height: 100%; }
+    .pcard .emo { font-size: 1.4rem; display: block; margin-bottom: 12px; }
+    .pcard h3 { font-size: 1.02rem; font-weight: 500; margin-bottom: 16px; }
+    .pcard .lb { font-family: 'Space Mono', monospace; font-size: .56rem; letter-spacing: .14em; text-transform: uppercase; color: var(--c); margin-bottom: 4px; }
+    .pcard p { font-size: .8rem; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+    .pcard p:last-child { margin-bottom: 0; }
+    .pcard code { font-family: 'Space Mono', monospace; font-size: .68rem; color: #ffb3a4; }
+
+    /* Q&A / ADR */
+    .qa details { border: 1px solid var(--border); background: #141414; margin-bottom: 2px; transition: border-color .25s; }
+    .qa details[open] { border-color: rgba(230,60,47,.4); background: #171212; }
+    .qa summary { cursor: pointer; padding: 20px 26px; font-size: .96rem; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .qa summary::-webkit-details-marker { display: none; }
+    .qa summary::after { content: '+'; font-family: 'Space Mono', monospace; color: var(--accent); font-size: 1.2rem; transition: transform .3s; }
+    .qa details[open] summary::after { transform: rotate(45deg); }
+    .qa .ans { padding: 0 26px 24px; color: var(--muted); font-size: .88rem; line-height: 1.85; max-width: 820px; }
+    .adr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+    .adr { --c: #7F52FF; border: 1px solid var(--border); background: #131313; padding: 30px 32px; position: relative; }
+    .adr::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--c), transparent); }
+    .adr .no { font-family: 'Space Mono', monospace; font-size: .62rem; color: var(--c); letter-spacing: .14em; }
+    .adr h3 { font-size: 1.1rem; font-weight: 500; margin: 8px 0 18px; }
+    .adr .lb { font-family: 'Space Mono', monospace; font-size: .56rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
+    .adr p, .adr li { font-size: .8rem; color: var(--muted); line-height: 1.7; }
+    .adr ul { list-style: none; margin-bottom: 14px; }
+    .adr .dec { display: inline-block; font-family: 'Space Mono', monospace; font-size: .72rem; color: #fff; padding: 4px 12px; border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); border-radius: 4px; margin-bottom: 14px; }
+    .adr .blk { margin-bottom: 14px; }
+
+    /* SDKs */
+    .sdk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+    .sdk { --c: #00B4FF; border: 1px solid var(--border); background: #141414; padding: 26px 24px; transition: border-color .3s, transform .3s; }
+    .sdk:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); transform: translateY(-3px); }
+    .sdk h3 { font-family: 'Space Mono', monospace; font-weight: 400; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--c); margin-bottom: 14px; }
+    .sdk li { list-style: none; font-size: .82rem; color: #ccc; padding: 6px 0; border-bottom: 1px solid #1f1f1f; }
+    .sdk li small { display: block; color: var(--dim); font-size: .68rem; margin-top: 1px; }
+    .sdk li:last-child { border-bottom: none; }
+
+    /* QUALITY */
+    .q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .q-card { border: 1px solid var(--border); background: #141414; padding: 32px; }
+    .q-card h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.8rem; letter-spacing: .04em; margin-bottom: 8px; }
+    .q-card > p { color: var(--muted); font-size: .84rem; line-height: 1.75; margin-bottom: 18px; }
+    .checks { list-style: none; display: grid; gap: 6px; margin-bottom: 18px; }
+    .checks li { font-family: 'Space Mono', monospace; font-size: .68rem; color: #bbb; display: flex; gap: 10px; }
+    .checks li::before { content: '✓'; color: #4ade80; }
+    .pipe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .pipe span { font-family: 'Space Mono', monospace; font-size: .62rem; padding: 8px 12px; border: 1px solid var(--border); background: #111; color: #ccc; border-radius: 5px; position: relative; animation: pipeGlow 7s infinite; }
+    .pipe span:nth-child(1) { animation-delay: 0s; } .pipe span:nth-child(3) { animation-delay: 1s; } .pipe span:nth-child(5) { animation-delay: 2s; }
+    .pipe span:nth-child(7) { animation-delay: 3s; } .pipe span:nth-child(9) { animation-delay: 4s; } .pipe span:nth-child(11) { animation-delay: 5s; }
+    .pipe i { font-style: normal; color: var(--accent); font-size: .7rem; }
+    @keyframes pipeGlow { 0%, 12%, 100% { border-color: var(--border); color: #ccc; } 4%, 8% { border-color: #4ade80; color: #fff; box-shadow: 0 0 14px rgba(74,222,128,.18); } }
+
+    /* PERSONAL PROJECTS */
+    .pp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+    .pp { --c: #e63c2f; border: 1px solid var(--border); background: linear-gradient(135deg, #1b1b1b, #131313); padding: 36px 36px 32px; position: relative; overflow: hidden; display: flex; flex-direction: column; transition: border-color .3s, transform .3s; }
+    .pp:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); transform: translateY(-3px); }
+    .pp::before { content: ''; position: absolute; width: 240px; height: 240px; border-radius: 50%; right: -90px; top: -90px; background: radial-gradient(circle, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%); }
+    .pp-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .pp-no { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .14em; color: var(--c); }
+    .status { font-family: 'Space Mono', monospace; font-size: .56rem; letter-spacing: .1em; text-transform: uppercase; padding: 4px 11px; border-radius: 100px; border: 1px solid rgba(255,204,0,.4); color: #ffcc00; display: inline-flex; gap: 6px; align-items: center; }
+    .status::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
+    .pp h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 2.4rem; letter-spacing: .03em; line-height: 1; }
+    .pp .pp-sub { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; margin: 6px 0 16px; }
+    .pp > p { color: var(--muted); font-size: .84rem; line-height: 1.75; margin-bottom: 18px; }
+    .pp pre { font-family: 'Space Mono', monospace; font-size: .62rem; line-height: 1.6; color: #9a9a9a; background: #0b0b0b; border: 1px solid var(--border); padding: 12px 14px; margin-bottom: 18px; overflow-x: auto; }
+    .pp .chips { margin-bottom: 22px; }
+    .pp .repo { margin-top: auto; font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .08em; color: var(--dim); }
+
+    /* ARTICLES */
+    .art { border-top: 1px solid var(--border); }
+    .art details { border-bottom: 1px solid var(--border); }
+    .art summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 70px 1fr auto; gap: 24px; align-items: center; padding: 28px 8px; transition: background .25s, padding .25s; }
+    .art summary::-webkit-details-marker { display: none; }
+    .art summary:hover { background: rgba(255,255,255,.02); padding-left: 18px; }
+    .art .an { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; color: rgba(255,255,255,.12); line-height: 1; }
+    .art h3 { font-size: 1.08rem; font-weight: 500; line-height: 1.4; }
+    .art .at { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .art .at span { font-family: 'Space Mono', monospace; font-size: .56rem; letter-spacing: .08em; color: var(--muted); border: 1px solid var(--border); padding: 3px 9px; border-radius: 100px; }
+    .art .ast { font-family: 'Space Mono', monospace; font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: #ffcc00; white-space: nowrap; }
+    .art .aout { padding: 0 8px 28px 94px; color: var(--muted); font-size: .86rem; line-height: 1.8; max-width: 820px; }
+    .art .aout ul { list-style: none; margin-top: 10px; display: grid; gap: 6px; }
+    .art .aout li { position: relative; padding-left: 16px; } .art .aout li::before { content: ''; position: absolute; left: 0; top: 11px; width: 6px; height: 1px; background: var(--accent); }
+
+    /* GITHUB */
+    .gh-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 22px; }
+    .gh-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .gh-repo { border: 1px solid var(--border); background: #141414; padding: 24px 26px; text-decoration: none; color: inherit; display: block; transition: border-color .3s, transform .3s; }
+    .gh-repo:hover { border-color: rgba(255,255,255,.35); transform: translateY(-3px); }
+    .gh-repo h3 { font-family: 'Space Mono', monospace; font-size: .8rem; font-weight: 700; margin-bottom: 8px; word-break: break-word; }
+    .gh-repo p { color: var(--muted); font-size: .76rem; line-height: 1.6; margin-bottom: 14px; min-height: 2.4em; }
+    .gh-repo .meta { display: flex; gap: 14px; font-family: 'Space Mono', monospace; font-size: .58rem; color: var(--dim); }
+    .gh-note { color: var(--dim); font-family: 'Space Mono', monospace; font-size: .64rem; line-height: 1.8; padding: 24px; border: 1px dashed var(--border); grid-column: 1 / -1; }
+
+    /* EXPLORING */
+    .explore { display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items: center; }
+    .explore-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .explore-chips span { font-family: 'Space Mono', monospace; font-size: .74rem; padding: 12px 20px; border: 1px dashed rgba(0,180,255,.4); border-radius: 8px; color: #8fdcff; background: rgba(0,180,255,.05); display: inline-flex; align-items: center; gap: 10px; }
+    .explore-chips span::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #00B4FF; animation: pulse 2s infinite; }
+    .explore p { color: var(--muted); font-size: .92rem; line-height: 1.85; margin-bottom: 14px; }
+    .explore p strong { color: #fff; font-weight: 500; }
+
+    /* CONTACT */
+    .contact { padding: 140px 60px; text-align: center; position: relative; overflow: hidden; border-top: 1px solid var(--border); background: radial-gradient(ellipse at 50% 100%, rgba(230,60,47,.12), transparent 60%); }
+    .contact .big { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.4rem, 11vw, 9rem); line-height: .9; background: linear-gradient(90deg,#e63c2f,#ff7a5c,#ffcc00,#4ade80,#00B4FF,#7F52FF,#e63c2f); background-size: 300% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: nameColorCycle 8s linear infinite; }
+    .contact p { color: var(--muted); max-width: 520px; margin: 22px auto 34px; font-size: .95rem; line-height: 1.8; }
+    .contact .hero-cta { justify-content: center; margin-top: 0; }
+
+    /* nav toggle + responsive */
+    @media (max-width: 1180px) {
+      .nav-links a { padding: 8px 7px; letter-spacing: .06em; }
+      .xgrid, .cs-grid, .pgrid, .gh-grid { grid-template-columns: repeat(2, 1fr); }
+      .sdk-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 980px) {
+      .nav-links { display: none; position: fixed; top: 69px; left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 12px 20px 20px; background: rgba(17,17,17,.97); border-bottom: 1px solid var(--border); gap: 2px; }
+      nav.open .nav-links { display: flex; }
+      .nav-links a { padding: 14px 12px; font-size: .7rem; }
+      .nav-toggle { display: inline-flex; }
+      .btn-cv { display: none; }
+    }
+    @media (max-width: 860px) {
+      .psec { padding: 80px 24px; }
+      .contact { padding: 90px 24px; }
+      .stats-band { grid-template-columns: 1fr 1fr; } .stat { padding: 30px 24px; border-bottom: 1px solid var(--border); } .stat:nth-child(2n) { border-right: none; }
+      .about-grid, .arch-wrap, .explore, .q-grid, .lab-grid, .adr-grid, .pp-grid { grid-template-columns: 1fr; gap: 28px; }
+      .lab-grid, .adr-grid, .pp-grid, .arch-wrap, .q-grid { gap: 2px; }
+      .xgrid, .cs-grid, .pgrid, .gh-grid, .sdk-grid { grid-template-columns: 1fr; }
+      .lab-ps { grid-template-columns: 1fr; }
+      .m-head { padding: 44px 24px 28px; } .m-body { padding: 0 24px 40px; }
+      .m-meta, .m-list, .m-decisions { grid-template-columns: 1fr; }
+      .art summary { grid-template-columns: 44px 1fr; gap: 14px; } .art .ast { display: none; } .art .aout { padding: 0 8px 24px 8px; }
+      .step { flex-direction: column; gap: 4px; } .step b { min-width: 0; }
+      .rm-arrow { display: none; } .rm-step { flex: 1 1 45%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+      .sr, .project-card, .exp-card { opacity: 1 !important; transform: none !important; }
+    }
+
+    .visual-tag-7 { bottom: 21%; right: 24%; }
+
+    .exp-extra { margin-top: 26px; padding-top: 22px; border-top: 1px dashed var(--border); display: grid; gap: 16px; }
+    .exp-extra .lb { font-family: 'Space Mono', monospace; font-size: .56rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+    .exp-extra .chips .chip { font-size: .66rem; }
+    .exp-impact { list-style: none; display: grid; gap: 6px; }
+    .exp-impact li { font-family: 'Space Mono', monospace; font-size: .64rem; color: #b5b5b5; display: flex; gap: 10px; }
+    .exp-impact li::before { content: '✓'; color: #4ade80; }
+    @media (max-width: 860px) { .projects-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -1361,18 +1737,15 @@
 
   <!-- NAV -->
   <nav>
-    <div class="logo">Portilo<span>.</span></div>
+    <div class="logo">Mandeep<span>.</span></div>
 
-    <div class="nav-grid-icon">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="1" y="1" width="5" height="5" rx="1" fill="white" opacity="0.7"/>
-        <rect x="10" y="1" width="5" height="5" rx="1" fill="white" opacity="0.7"/>
-        <rect x="1" y="10" width="5" height="5" rx="1" fill="white" opacity="0.7"/>
-        <rect x="10" y="10" width="5" height="5" rx="1" fill="white" opacity="0.7"/>
-      </svg>
+    <div class="nav-links" id="navLinks">
+      <a href="#expertise">Expertise</a><a href="#featured">Case Studies</a><a href="#lab">Lab</a><a href="#projects">Projects</a>
+      <a href="#experience">Experience</a><a href="#personal">Builds</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
     </div>
 
     <div class="nav-right">
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <a class="btn-cv" href="https://raw.githubusercontent.com/mandeepSingh-Dev/Portfolio_New/main/Mandeep_Resume1.pdf" target="_blank" rel="noopener" download="Mandeep_Resume.pdf">Download CV</a>
     </div>
   </nav>
@@ -1390,17 +1763,21 @@
         <h1 class="hero-name">MANDEEP</h1>
         <div class="hero-title-row">
           <div class="title-line"></div>
-          <span class="hero-title">Sr. Android Developer</span>
+          <span class="hero-title">Senior Android Engineer</span>
         </div>
+        <p class="hero-lead">Building <strong>scalable, reliable, production-ready</strong> Android apps with Kotlin, Jetpack Compose and modern architecture — across real-time communication, fintech, healthcare, IoT/BLE, e-commerce and location-based systems.</p>
+        <div class="hero-cta">
+          <a class="btn-primary" href="#featured">View case studies →</a>
+          <a class="btn-ghost" href="#projects">All 16 projects</a>
+          <a class="btn-ghost" href="https://github.com/mandeepSingh-Dev" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn-ghost" href="https://www.linkedin.com/in/mandeep-singh-299935a2/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+        <div class="hero-spec"><span>Kotlin</span><span>Jetpack Compose</span><span>Clean Architecture</span><span>Coroutines</span><span>Room</span><span>BLE</span><span>Real-time</span><span>Background processing</span></div>
       </div>
 
       <div class="hero-bottom">
         <div class="quote-icon">"</div>
-        <p class="hero-bio">
-          Mandeep Singh — Android Developer specializing in Kotlin, Jetpack Compose,
-          real-time communication, IoT integrations, and clean architecture — turning
-          complex requirements into performant, production-ready apps.
-        </p>
+        <p class="hero-bio">Mandeep Singh — turning complex requirements into performant, production-ready apps.</p>
       </div>
     </div>
 
@@ -1417,20 +1794,131 @@
           <div class="orb-ring orb-ring-4"><span class="orb-dot"></span></div>
         </div>
         <div class="hero-visual-overlay">
-          <div class="visual-tag visual-tag-1"><span class="vt-dot"></span>Android Developer</div>
-          <div class="visual-tag visual-tag-2"><span class="vt-dot"></span>Kotlin</div>
-          <div class="visual-tag visual-tag-3"><span class="vt-dot"></span>Java</div>
-          <div class="visual-tag visual-tag-4"><span class="vt-dot"></span>MVVM</div>
-          <div class="visual-tag visual-tag-5"><span class="vt-dot"></span>Jetpack Compose</div>
-          <div class="visual-tag visual-tag-6"><span class="vt-dot"></span>Flutter</div>
-          <div class="visual-tag visual-tag-7"><span class="vt-dot"></span>Dart</div>
+          <div class="visual-tag visual-tag-1"><span class="vt-dot"></span>Kotlin</div>
+          <div class="visual-tag visual-tag-2"><span class="vt-dot"></span>Jetpack Compose</div>
+          <div class="visual-tag visual-tag-3"><span class="vt-dot"></span>Clean Architecture</div>
+          <div class="visual-tag visual-tag-4"><span class="vt-dot"></span>Coroutines</div>
+          <div class="visual-tag visual-tag-5"><span class="vt-dot"></span>Room</div>
+          <div class="visual-tag visual-tag-6"><span class="vt-dot"></span>BLE</div>
+          <div class="visual-tag visual-tag-7"><span class="vt-dot"></span>Real-time</div>
         </div>
         <div class="hero-initials">MS</div>
       </div>
 
       <!-- Contact CTA -->
-      <a href="/cdn-cgi/l/email-protection#8fe2eee1ebeaeafffce6e1e8e7beb7b8beb9bebabccfe8e2eee6e3a1ece0e2b0fcfaede5eaecfbb2c7e6fde6e1e8aabdbfc6e1fefae6fdf6a9ede0ebf6b2c7e6aabdbfc2eee1ebeaeaffaabdccaabdbfc6a8ebaabdbfe3e6e4eaaabdbffbe0aabdbfebe6fcecfafcfcaabdbfeeaabdbffffde0e5eaecfbaabdbff8e6fbe7aabdbff6e0faa1" class="hire-btn">Contact Me</a>
+      <a href="mailto:mandeepsinghsaggu2@gmail.com" class="hire-btn">Contact Me</a>
     </div>
+  </section>
+
+
+  <!-- ══ STATS ══ -->
+  <div class="stats-band" id="stats">
+    <div class="stat sr sr-up"><div class="stat-num" data-count="4" data-suffix="+">0</div><div class="stat-lbl">Years of Android</div></div>
+    <div class="stat sr sr-up sd-1"><div class="stat-num" data-count="16" data-suffix="">0</div><div class="stat-lbl">Production projects</div></div>
+    <div class="stat sr sr-up sd-2"><div class="stat-num" data-count="7" data-suffix="">0</div><div class="stat-lbl">Apps live on Play Store</div></div>
+    <div class="stat sr sr-up sd-3"><div class="stat-num" data-count="10" data-suffix="+">0</div><div class="stat-lbl">SDK &amp; API integrations</div></div>
+  </div>
+
+  <!-- ══ ABOUT / ENGINEERING PROFILE ══ -->
+  <section class="psec tint-r" id="about">
+    <div class="section-header sr sr-up">
+      <div>
+        <div class="section-label">// Engineering Profile</div>
+        <h2 class="section-title">About</h2>
+        <div class="section-subtitle">Senior Android Engineer building complex mobile systems</div>
+      </div>
+      <div class="section-count">01</div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text sr sr-left">
+        <p>I don't collect technologies — I solve hard Android problems and ship them. My work sits where the app meets the real world: <strong>flaky networks, background execution limits, Bluetooth hardware, payments, live calls and location</strong>.</p>
+        <p>Across 16 production projects I've owned the full Android layer: <strong>architecture</strong> (MVVM / Clean), <strong>data</strong> (Room, offline-first, sync), <strong>real-time</strong> (Agora, Socket.IO), <strong>hardware</strong> (BLE/GATT, USB, privileged system apps) and <strong>platform work</strong> (services, WorkManager, FCM, location) — then tuned the result with R8, startup optimisation and Compose recomposition work.</p>
+        <p>I mentor juniors, run code reviews, and care about the boring things that make an app trustworthy: idempotent payments, reconnect logic, cancellation, and tests.</p>
+      </div>
+      <div class="domain-list sr sr-right">
+        <div><em>Real-time</em>Chat · voice · video</div>
+        <div><em>Fintech</em>Wallets · payments · trading</div>
+        <div><em>Healthcare</em>Hearing tests · senior care</div>
+        <div><em>IoT / BLE</em>Wearables · RGB devices</div>
+        <div><em>E-commerce</em>B2B · marketplaces</div>
+        <div><em>Location</em>Safety · discovery · fieldwork</div>
+        <div><em>Social</em>Matchmaking · communities</div>
+        <div><em>System</em>Priv-app · platform signing</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ENGINEERING EXPERTISE ══ -->
+  <section class="psec tint-v" id="expertise">
+    <div class="section-header sr sr-up">
+      <div>
+        <div class="section-label">// Capabilities</div>
+        <h2 class="section-title">Engineering Expertise</h2>
+        <div class="section-subtitle">Grouped by the problems they solve — not a logo wall</div>
+      </div>
+      <div class="section-count">02</div>
+    </div>
+
+    <div class="xgrid">
+      <div class="xcard sr sr-up" style="--c:#e63c2f">
+        <div class="xicon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg></div>
+        <h3>Architecture</h3><div class="xtag">Structure that survives growth and team changes.</div>
+        <div class="chips"><span class="chip">Clean Architecture</span><span class="chip">MVVM</span><span class="chip">Modularization</span><span class="chip">Single-Activity</span><span class="chip">Repository pattern</span><span class="chip">Hilt / Dagger DI</span><span class="chip">UDF state management</span></div>
+      </div>
+      <div class="xcard sr sr-up sd-1" style="--c:#ffcc00">
+        <div class="xicon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3>Performance</h3><div class="xtag">Fast to launch, smooth to scroll, light on memory.</div>
+        <div class="chips"><span class="chip">Cold / warm / hot start</span><span class="chip">Recomposition tuning</span><span class="chip">Debounce &amp; throttle</span><span class="chip">Memory &amp; leaks</span><span class="chip">R8 / ProGuard</span><span class="chip">Image optimisation</span><span class="chip">Pagination</span><span class="chip">ANR / crash triage</span><span class="chip">Gradle build speed</span></div>
+      </div>
+      <div class="xcard sr sr-up sd-2" style="--c:#00B4FF">
+        <div class="xicon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div>
+        <h3>Networking &amp; Data</h3><div class="xtag">Data that's there when the network isn't.</div>
+        <div class="chips"><span class="chip">Retrofit / OkHttp</span><span class="chip">REST</span><span class="chip">WebSockets / Socket.IO</span><span class="chip">Room</span><span class="chip">DataStore</span><span class="chip">Offline-first</span><span class="chip">Cache strategies</span><span class="chip">Paging</span><span class="chip">Network-state handling</span></div>
+      </div>
+      <div class="xcard sr sr-up" style="--c:#4ade80">
+        <div class="xicon"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+        <h3>Background Processing</h3><div class="xtag">Reliable work under Android's execution limits.</div>
+        <div class="chips"><span class="chip">WorkManager</span><span class="chip">Foreground services</span><span class="chip">Background services</span><span class="chip">AlarmManager</span><span class="chip">BroadcastReceiver</span><span class="chip">FCM</span><span class="chip">Scheduled tasks</span></div>
+      </div>
+      <div class="xcard sr sr-up sd-1" style="--c:#7F52FF">
+        <div class="xicon"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11"/></svg></div>
+        <h3>Device &amp; Platform</h3><div class="xtag">Talking to hardware and the OS directly.</div>
+        <div class="chips"><span class="chip">BLE / GATT</span><span class="chip">Android 12+ BT permissions</span><span class="chip">Location APIs</span><span class="chip">Sensors</span><span class="chip">Camera &amp; audio</span><span class="chip">USB</span><span class="chip">Priv-app / platform signing</span></div>
+      </div>
+      <div class="xcard sr sr-up sd-2" style="--c:#ff7a5c">
+        <div class="xicon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3>UI &amp; Motion</h3><div class="xtag">Interfaces that feel considered.</div>
+        <div class="chips"><span class="chip">Jetpack Compose</span><span class="chip">XML / ConstraintLayout</span><span class="chip">MotionLayout</span><span class="chip">Custom views</span><span class="chip">Compose animations</span><span class="chip">Navigation</span><span class="chip">Responsive layouts</span><span class="chip">Accessibility</span></div>
+      </div>
+    </div>
+
+    <div class="sub-head sr sr-up"><b>//</b> Modern Android — the stack I build with today</div>
+    <div class="roadmap sr sr-up">
+      <span class="rm-step">Kotlin</span><span class="rm-arrow">→</span>
+      <span class="rm-step">Coroutines + Flow</span><span class="rm-arrow">→</span>
+      <span class="rm-step">Jetpack Compose</span><span class="rm-arrow">→</span>
+      <span class="rm-step">Navigation</span><span class="rm-arrow">→</span>
+      <span class="rm-step">ViewModel</span><span class="rm-arrow">→</span>
+      <span class="rm-step">Hilt</span><span class="rm-arrow">→</span>
+      <span class="rm-step">Room</span><span class="rm-arrow">→</span>
+      <span class="rm-step">WorkManager</span>
+    </div>
+    <p class="rm-note sr sr-up">Lifecycle-aware, testable, scalable Android — with concurrency (StateFlow, SharedFlow, Channels) and lifecycle (ViewModel, SavedStateHandle, process death) handled deliberately.</p>
+  </section>
+
+  <!-- ══ FEATURED CASE STUDIES ══ -->
+  <section class="psec tint-r" id="featured">
+    <div class="section-header sr sr-up">
+      <div>
+        <div class="section-label">// Deep Dives</div>
+        <h2 class="section-title">Featured Case Studies</h2>
+        <div class="section-subtitle">Six projects, six different engineering problems</div>
+      </div>
+      <div class="section-count">06</div>
+    </div>
+    <p class="sec-intro sr sr-up">Each project below opens into a full case study: the problem, what I built, the hard parts, the architecture and the technical decisions behind it. The complete list of all 16 projects is further down.</p>
+
+    <div class="cs-grid" id="csGrid"></div>
   </section>
 
   <!-- ══ SKILLS ══ -->
@@ -1439,7 +1927,7 @@
       <div>
         <div class="section-label">// What I Bring</div>
         <h2 class="section-title">Skills</h2>
-        <div class="section-subtitle">Technical depth · Soft strength · Delivery mindset</div>
+        <div class="section-subtitle">Technical depth · Soft strength · Delivery mindset (hover to pause)</div>
       </div>
       <div class="section-count">∞</div>
     </div>
@@ -1466,13 +1954,187 @@
 
   <div class="section-sep"></div>
 
+
+  <!-- ══ ANDROID ENGINEERING LAB ══ -->
+  <section class="psec tint-b" id="lab">
+    <div class="section-header sr sr-up">
+      <div>
+        <div class="section-label">// Experiments</div>
+        <h2 class="section-title">Android Engineering Lab</h2>
+        <div class="section-subtitle">Small, production-inspired implementations of difficult Android problems</div>
+      </div>
+      <div class="section-count">LAB</div>
+    </div>
+    <p class="sec-intro sr sr-up">These are live, interactive simulations of patterns I use in production. Poke them. Each card has the problem, the approach and the Kotlin behind it.</p>
+
+    <div class="lab-grid">
+
+      <!-- 1 DEBOUNCE -->
+      <div class="lab-card sr sr-up" style="--c:#ffcc00">
+        <div class="lab-k">🔥 Search optimisation</div>
+        <h3>Debounced Search</h3>
+        <p>Type quickly below. Every keystroke is counted; the "API" is only called once typing pauses for 400 ms.</p>
+        <div class="demo">
+          <div class="demo-row"><input type="text" id="dbInput" placeholder="Type e.g. “android”…" autocomplete="off" aria-label="Debounce demo input"></div>
+          <div class="meters">
+            <div class="meter bad"><b id="dbKeys">0</b><span>Keystrokes</span></div>
+            <div class="meter good"><b id="dbCalls">0</b><span>API calls (debounced)</span></div>
+          </div>
+          <div class="log" id="dbLog"><span class="t">// waiting for input…</span></div>
+        </div>
+        <div class="lab-ps"><div><b>Problem</b>API called on every keystroke — wasted requests, flickering results, out-of-order responses.</div><div><b>Solution</b><code>debounce</code> + <code>distinctUntilChanged</code> + <code>flatMapLatest</code> so stale requests are cancelled.</div></div>
+        <details class="snippet"><summary>Kotlin</summary>
+<pre class="code" data-lang="kotlin">class SearchViewModel(private val repo: SearchRepository) : ViewModel() {
+  private val query = MutableStateFlow("")
+
+  val results: StateFlow&lt;UiState&gt; = query
+    .debounce(400)
+    .map { it.trim() }
+    .distinctUntilChanged()
+    .flatMapLatest { q -&gt;
+      if (q.isEmpty()) flowOf(UiState.Idle)
+      else repo.search(q)
+        .map&lt;_, UiState&gt; { UiState.Success(it) }
+        .onStart { emit(UiState.Loading) }
+        .catch { emit(UiState.Error(it)) }
+    }
+    .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState.Idle)
+
+  fun onQueryChanged(q: String) { query.value = q }
+}</pre></details>
+      </div>
+
+      <!-- 2 OFFLINE SYNC -->
+      <div class="lab-card sr sr-up sd-1" style="--c:#4ade80">
+        <div class="lab-k">📶 Offline-first · WorkManager</div>
+        <h3>Offline Sync Engine</h3>
+        <p>Go offline, add records, then reconnect. Writes go to the local DB first and a sync worker drains the queue with retry + backoff.</p>
+        <div class="demo">
+          <div class="demo-row">
+            <button class="dbtn on" id="osNet">● Online</button>
+            <button class="dbtn" id="osAdd">+ Add inspection</button>
+            <button class="dbtn" id="osFlaky" title="Next sync attempt fails once to demonstrate backoff">Flaky server: off</button>
+          </div>
+          <div class="queue" id="osQueue"><span class="qitem" style="opacity:.5">empty</span></div>
+          <div class="log" id="osLog"><span class="t">// UI reads from Room only. Network is a background concern.</span></div>
+        </div>
+        <div class="lab-ps"><div><b>Problem</b>Field users must keep working without internet and never lose data.</div><div><b>Solution</b>Room as single source of truth + WorkManager (constraints, exponential backoff) + idempotent upserts.</div></div>
+        <details class="snippet"><summary>Kotlin</summary>
+<pre class="code" data-lang="kotlin">class SyncWorker(ctx: Context, p: WorkerParameters, private val repo: InspectionRepo)
+  : CoroutineWorker(ctx, p) {
+
+  override suspend fun doWork(): Result = try {
+    repo.pendingRecords().forEach { repo.push(it) } // idempotent: clientId as key
+    Result.success()
+  } catch (e: IOException) { Result.retry() }       // backoff handled by WorkManager
+}
+
+val request = OneTimeWorkRequestBuilder&lt;SyncWorker&gt;()
+  .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+  .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 10, TimeUnit.SECONDS)
+  .build()
+WorkManager.getInstance(ctx).enqueueUniqueWork("sync", ExistingWorkPolicy.KEEP, request)</pre></details>
+      </div>
+
+      <!-- 3 BLE -->
+      <div class="lab-card sr sr-up" style="--c:#00B4FF">
+        <div class="lab-k">📡 BLE · state machine</div>
+        <h3>BLE Connection Manager</h3>
+        <p>A simulated device. Connect, then trigger a link drop — the manager reconnects with a controlled backoff instead of hammering the stack.</p>
+        <div class="demo">
+          <div class="demo-row"><span class="state-pill s-idle" id="bleState"><i></i><span>Idle</span></span></div>
+          <div class="sm" id="bleSm"><span data-s="Idle">Idle</span>→<span data-s="Scanning">Scanning</span>→<span data-s="Connecting">Connecting</span>→<span data-s="Connected">Connected</span>→<span data-s="Reconnecting">Reconnecting</span></div>
+          <div class="demo-row">
+            <button class="dbtn" id="bleConnect">Scan &amp; connect</button>
+            <button class="dbtn" id="bleDrop" disabled>Drop link</button>
+            <button class="dbtn" id="bleDisc" disabled>Disconnect</button>
+          </div>
+          <div class="log" id="bleLog"><span class="t">// Scanner → Device Manager → GATT → Service discovery → StateFlow → Compose</span></div>
+        </div>
+        <div class="lab-ps"><div><b>Problem</b>BLE devices drop often; naive reconnect loops drain batteries and fail on Android 12+ permissions.</div><div><b>Solution</b>Explicit connection state machine, capped exponential backoff, always <code>close()</code> the old GATT.</div></div>
+        <details class="snippet"><summary>Kotlin</summary>
+<pre class="code" data-lang="kotlin">sealed interface BleState {
+  data object Idle : BleState
+  data object Scanning : BleState
+  data object Connecting : BleState
+  data class Connected(val services: List&lt;BluetoothGattService&gt;) : BleState
+  data class Reconnecting(val attempt: Int) : BleState
+}
+
+private val callback = object : BluetoothGattCallback() {
+  override fun onConnectionStateChange(g: BluetoothGatt, status: Int, newState: Int) {
+    if (newState == BluetoothProfile.STATE_CONNECTED) g.discoverServices()
+    else { g.close(); scheduleReconnect() }   // never reuse a stale GATT
+  }
+  override fun onServicesDiscovered(g: BluetoothGatt, status: Int) {
+    _state.value = BleState.Connected(g.services)
+  }
+}</pre></details>
+      </div>
+
+      <!-- 4 LIFECYCLE -->
+      <div class="lab-card sr sr-up sd-1" style="--c:#7F52FF">
+        <div class="lab-k">🧠 Android internals</div>
+        <h3>Lifecycle Explorer</h3>
+        <p>Trigger user events and watch the exact callback sequence, plus what happens to ViewModel and state.</p>
+        <div class="demo">
+          <div class="demo-row">
+            <button class="dbtn" data-lc="launch">Launch</button>
+            <button class="dbtn" data-lc="home">Press Home</button>
+            <button class="dbtn" data-lc="return">Return</button>
+            <button class="dbtn" data-lc="rotate">Rotate</button>
+            <button class="dbtn" data-lc="back">Back</button>
+            <button class="dbtn" data-lc="kill">Process death</button>
+          </div>
+          <div class="meters">
+            <div class="meter"><b id="lcState" style="font-size:1.4rem;padding-top:6px">DESTROYED</b><span>Activity state</span></div>
+            <div class="meter"><b id="lcVm" style="font-size:1.4rem;padding-top:6px">—</b><span>ViewModel</span></div>
+          </div>
+          <div class="log" id="lcLog"><span class="t">// press Launch to begin</span></div>
+        </div>
+        <div class="lab-ps"><div><b>Why it matters</b>Rotation recreates the Activity but keeps the ViewModel; process death keeps neither.</div><div><b>Rule</b>Survive rotation with <code>ViewModel</code>; survive process death with <code>SavedStateHandle</code>.</div></div>
+      </div>
+
+      <!-- 5 STARTUP -->
+      <div class="lab-card wide sr sr-up" style="--c:#ff7a5c">
+        <div class="lab-k">🧠 Android internals</div>
+        <h3>What actually happens when an app starts?</h3>
+        <p>Step through a cold start — from the tap on the launcher icon to the first Compose frame — and see where startup time is really spent.</p>
+        <div class="demo">
+          <div class="demo-row"><button class="dbtn" id="suNext">Next step ▸</button><button class="dbtn" id="suReset">Reset</button><button class="dbtn" id="suAuto">▶ Auto-play</button></div>
+          <div class="stepper" id="suSteps"></div>
+        </div>
+        <div class="lab-ps"><div><b>Cold / warm / hot</b>Cold = new process (all steps). Warm = process alive, Activity recreated. Hot = Activity just brought to front.</div><div><b>What I optimise</b>Lazy-init SDKs in <code>Application.onCreate</code>, defer work past first frame, Baseline Profiles, lighter first-screen composition.</div></div>
+      </div>
+    </div>
+
+    <!-- ARCHITECTURE PLAYGROUND -->
+    <div class="sub-head sr sr-up" id="playground"><b>//</b> Architecture Playground</div>
+    <div class="tabs" id="archTabs"></div>
+    <div class="arch-wrap sr sr-up">
+      <div class="arch-info" id="archInfo"></div>
+      <div id="archFlow"></div>
+    </div>
+
+    <!-- PROBLEMS SOLVED -->
+    <div class="sub-head sr sr-up"><b>//</b> Engineering problems I've solved</div>
+    <div class="pgrid">
+      <div class="pcard sr sr-up" style="--c:#ffcc00"><span class="emo">🔥</span><h3>Preventing duplicate API requests</h3><div class="lb">Problem</div><p>Rapid taps triggered duplicate payment / booking / consultation requests.</p><div class="lb">Solution</div><p>Click debouncing + in-flight request state in the ViewModel, plus server-side idempotency keys for money-moving calls.</p></div>
+      <div class="pcard sr sr-up sd-1" style="--c:#4ade80"><span class="emo">📶</span><h3>Offline data synchronisation</h3><div class="lb">Problem</div><p>Users needed to keep working with no internet and never lose a record.</p><div class="lb">Solution</div><p>Room as source of truth + WorkManager sync with constraints and backoff + conflict-safe upserts.</p></div>
+      <div class="pcard sr sr-up sd-2" style="--c:#00B4FF"><span class="emo">🔌</span><h3>BLE reconnection</h3><div class="lb">Problem</div><p>BLE devices disconnect constantly; reconnect loops leak GATT clients and break on Android 12+.</p><div class="lb">Solution</div><p>Connection state machine, controlled reconnect with backoff, proper <code>close()</code> and runtime permission handling.</p></div>
+      <div class="pcard sr sr-up" style="--c:#7F52FF"><span class="emo">📍</span><h3>Reliable location</h3><div class="lb">Problem</div><p><code>getCurrentLocation()</code> can return null — indoors, GPS off, cold start.</p><div class="lb">Solution</div><p>Provider checks, last-known fallback, timeouts, and lifecycle-aware collection so updates stop when the screen does.</p></div>
+      <div class="pcard sr sr-up sd-1" style="--c:#e63c2f"><span class="emo">🔔</span><h3>Reliable call &amp; chat notifications</h3><div class="lb">Problem</div><p>Incoming-call and chat alerts must reach users even when the app is backgrounded or killed.</p><div class="lb">Solution</div><p>High-priority FCM data messages, correct notification channels, and foreground handling for ongoing calls.</p></div>
+      <div class="pcard sr sr-up sd-2" style="--c:#ff7a5c"><span class="emo">⚡</span><h3>Compose recomposition</h3><div class="lb">Problem</div><p>Unnecessary recompositions hurt scrolling and animation smoothness.</p><div class="lb">Solution</div><p>Stable/immutable state, state hoisting, <code>derivedStateOf</code>, lambda stability and keyed lazy lists.</p></div>
+    </div>
+  </section>
+
   <!-- ══ PROJECTS ══ -->
   <section class="projects-section" id="projects">
     <div class="section-header sr sr-up">
       <div>
         <div class="section-label">// Selected Work</div>
         <h2 class="section-title">Projects</h2>
-        <div class="section-subtitle">Things I've Worked on, Some of Them...</div>
+        <div class="section-subtitle">The full catalogue — filter by domain, open case studies where available</div>
       </div>
       <div class="section-count">16</div>
     </div>
@@ -2172,7 +2834,7 @@
       <div>
         <div class="section-label">// Work History</div>
         <h2 class="section-title">Experience</h2>
-        <div class="section-subtitle">Where I've Built Things That Matter</div>
+        <div class="section-subtitle">Production ownership, not just a job title</div>
       </div>
       <div class="section-count">02</div>
     </div>
@@ -2181,7 +2843,7 @@
 
       <!-- Job 1: AppsInvo -->
       <div class="exp-card" data-exp-index="0">
-        <div class="exp-role">Android Developer</div>
+        <div class="exp-role">Senior Android Developer</div>
         <div class="exp-company">AppsInvo</div>
         <div class="exp-meta">
           <span class="exp-date">
@@ -2201,6 +2863,11 @@
           <li>Implemented Room Database caching, WorkManager for background tasks, MotionLayout animations, and Google Maps API — ensuring memory efficiency and responsiveness.</li>
           <li>Mentored junior developers, conducted code reviews, and optimized Compose re-compositions. Led BLE scanning, GATT service handling, and Bluetooth permission management (Android 12+).</li>
         </ul>
+        <div class="exp-extra">
+          <div><div class="lb">Products</div><div class="chips"><span class="chip">15+ production applications</span><span class="chip">Chat · calls · payments</span><span class="chip">BLE / IoT</span></div></div>
+          <div><div class="lb">Ownership</div><div class="chips"><span class="chip">Architecture</span><span class="chip">Feature development</span><span class="chip">SDK integrations</span><span class="chip">Performance</span><span class="chip">Code reviews</span><span class="chip">Mentoring</span></div></div>
+          <div><div class="lb">Key impact</div><ul class="exp-impact"><li>Real-time communication shipped end to end</li><li>BLE integrations on Android 12+</li><li>Payment systems (Razorpay / Stripe)</li><li>Offline-first &amp; background workflows</li><li>Compose modernisation &amp; recomposition tuning</li></ul></div>
+        </div>
       </div>
 
       <!-- Job 2: EnAct eServices -->
@@ -2224,20 +2891,275 @@
           <li>Collaborated with UI/UX designers and backend developers to deliver responsive interfaces with smooth navigation and reliable performance.</li>
           <li>Published production-ready apps on the Play Store — smooth video uploads, proper session handling, and multilingual support, driving increased user engagement.</li>
         </ul>
+        <div class="exp-extra">
+          <div><div class="lb">Products</div><div class="chips"><span class="chip">Health &amp; fitness</span><span class="chip">Home rental</span><span class="chip">Subscriptions</span></div></div>
+          <div><div class="lb">Key impact</div><ul class="exp-impact"><li>Published production apps on Play Store</li><li>Agora video + Stripe payments</li><li>Localisation &amp; social login</li></ul></div>
+        </div>
       </div>
 
     </div>
   </section>
 
+
+  <!-- ══ PERSONAL PROJECTS ══ -->
+  <section class="psec tint-r" id="personal">
+    <div class="section-header sr sr-up">
+      <div>
+        <div class="section-label">// Side Builds</div>
+        <h2 class="section-title">Personal Projects</h2>
+        <div class="section-subtitle">Engineering-heavy builds — no todo apps</div>
+      </div>
+      <div class="section-count">05</div>
+    </div>
+    <p class="sec-intro sr sr-up">Each project is designed to prove one hard thing end to end — architecture, BLE, sync, real-time, performance, motion — and to ship as an open-source repo with a write-up. Status shown honestly.</p>
+
+    <div class="pp-grid">
+      <div class="pp sr sr-up" style="--c:#00B4FF">
+        <div class="pp-top"><span class="pp-no">01 / BLE STUDIO ⭐</span><span class="status">Next up</span></div>
+        <h3>BLE Studio</h3><div class="pp-sub">Developer tool for BLE devices</div>
+        <p>A Compose app for inspecting any BLE peripheral: scan, connect, discover services, read/write characteristics, subscribe to notifications, watch RSSI and export connection logs.</p>
+<pre>Compose UI → ViewModel → BLE Manager
+→ BluetoothGatt → Device
+(state: StateFlow)</pre>
+        <div class="chips"><span class="chip">Scan</span><span class="chip">GATT</span><span class="chip">Notifications</span><span class="chip">RSSI monitor</span><span class="chip">Auto-reconnect</span><span class="chip">Export logs</span></div>
+        <div class="repo">repo → coming soon</div>
+      </div>
+      <div class="pp sr sr-up sd-1" style="--c:#4ade80">
+        <div class="pp-top"><span class="pp-no">02 / OFFLINE VAULT</span><span class="status">Next up</span></div>
+        <h3>Offline Vault</h3><div class="pp-sub">Offline-first encrypted notes</div>
+        <p>A modern Compose notes app that works fully offline, encrypts data at rest, and syncs through a WorkManager engine when the network returns.</p>
+<pre>Compose → ViewModel → UseCases
+→ Repository ⇄ Room | Network
+→ WorkManager (sync)</pre>
+        <div class="chips"><span class="chip">Room</span><span class="chip">WorkManager</span><span class="chip">Encryption</span><span class="chip">Biometrics</span><span class="chip">Debounced search</span><span class="chip">Paging</span></div>
+        <div class="repo">repo → coming soon</div>
+      </div>
+      <div class="pp sr sr-up" style="--c:#e63c2f">
+        <div class="pp-top"><span class="pp-no">03 / PULSECHAT</span><span class="status">Next up</span></div>
+        <h3>PulseChat</h3><div class="pp-sub">Offline-first real-time messaging</div>
+        <p>Chat that treats the network as unreliable: messages are persisted first, queued, retried and reconciled — with delivery states, read receipts and typing indicators.</p>
+<pre>UI → ViewModel → ChatRepository
+→ WebSocket ⇄ Room
+→ FCM + WorkManager (background)</pre>
+        <div class="chips"><span class="chip">WebSocket</span><span class="chip">Message queue</span><span class="chip">Retry</span><span class="chip">Delivery states</span><span class="chip">Read receipts</span><span class="chip">Pagination</span></div>
+        <div class="repo">repo → coming soon</div>
+      </div>
+      <div class="pp sr sr-up sd-1" style="--c:#ffcc00">
+        <div class="pp-top"><span class="pp-no">04 / PERFORMANCE LAB</span><span class="status">Next up</span></div>
+        <h3>Android Performance Lab</h3><div class="pp-sub">Measure → fix → measure again</div>
+        <p>A demo app with deliberately slow code paths — startup, recomposition, memory, ANR, network, database — each paired with a documented fix. Only measured before/after numbers will be published.</p>
+<pre>Benchmark → Profile → Fix
+→ Re-benchmark → Document</pre>
+        <div class="chips"><span class="chip">Macrobenchmark</span><span class="chip">Baseline Profiles</span><span class="chip">Recomposition counts</span><span class="chip">LeakCanary</span><span class="chip">Systrace</span></div>
+        <div class="repo">repo → coming soon</div>
+      </div>
+      <div class="pp sr sr-up" style="--c:#7F52FF">
+        <div class="pp-top"><span class="pp-no">05 / MOTION LAB</span><span class="status">Next up</span></div>
+        <h3>Compose Motion Lab</h3><div class="pp-sub">Animation gallery with source</div>
+        <p>A gallery of production-grade Compose animation patterns, each with source, implementation notes and performance considerations.</p>
+<pre>AnimatedVisibility · AnimatedContent
+SharedTransition · InfiniteTransition
+Spring · Gestures · Canvas · Lottie</pre>
+        <div class="chips"><span class="chip">Shared element</span><span class="chip">Shimmer / skeleton</span><span class="chip">Parallax</span><span class="chip">Spring physics</span><span class="chip">Custom Canvas</span></div>
+        <div class="repo">repo → coming soon</div>
+      </div>
+      <div class="pp sr sr-up sd-1" style="--c:#ff7a5c; justify-content:center; text-align:center; align-items:center;">
+        <div class="pp-no" style="margin-bottom:14px">FOLLOW THE BUILDS</div>
+        <h3 style="font-size:2rem">New repos land on GitHub first</h3>
+        <p style="margin:14px 0 24px;max-width:340px">Watch the profile — each project ships with a README, architecture notes and a write-up.</p>
+        <a class="btn-primary" href="https://github.com/mandeepSingh-Dev" target="_blank" rel="noopener">github.com/mandeepSingh-Dev ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TECHNICAL DECISIONS + ADRs ══ -->
+  <section class="psec tint-v" id="decisions">
+    <div class="section-header sr sr-up">
+      <div>
+        <div class="section-label">// Engineering Judgment</div>
+        <h2 class="section-title">Technical Decisions</h2>
+        <div class="section-subtitle">Why I choose what I choose</div>
+      </div>
+      <div class="section-count">WHY</div>
+    </div>
+
+    <div class="qa sr sr-up">
+      <details open><summary>Why Room instead of only API caching?</summary><div class="ans">Local persistence lets the UI render immediately from disk while network sync happens independently. Queries are structured and reactive (Flow), data survives process death, and it's the foundation for offline-first behaviour — an in-memory or HTTP cache can't give you all three.</div></details>
+      <details><summary>Why WorkManager?</summary><div class="ans">It's built for deferrable, guaranteed background work that must survive process restarts and respect system constraints (network, battery). I use it for sync, uploads and retries — not for anything the user is actively watching.</div></details>
+      <details><summary>Why StateFlow for UI state?</summary><div class="ans">It gives lifecycle-friendly, replayable state with a single owner. The UI becomes a pure function of one state object, which makes screens predictable and trivially testable.</div></details>
+      <details><summary>Why debounce?</summary><div class="ans">To cut needless API calls and flicker while keeping search feel responsive. Debounce for "wait until the user pauses" (search); throttle for "at most once per interval" (scroll, location).</div></details>
+      <details><summary>Why a foreground service?</summary><div class="ans">For user-visible, long-running work where background-execution limits would otherwise kill the task — e.g. bulk media downloads or an ongoing call. It signals the work to the user via a notification and keeps the process prioritised.</div></details>
+      <details><summary>Why Socket.IO / WebSockets rather than polling?</summary><div class="ans">Chat, call signalling and live market data need server push with low latency. Persistent sockets avoid constant polling cost; I pair them with Room so the UI never depends on the socket being alive.</div></details>
+    </div>
+
+    <div class="sub-head sr sr-up"><b>//</b> Architecture Decision Records</div>
+    <div class="adr-grid">
+      <div class="adr sr sr-up"><div class="no">ADR-001</div><h3>Room for local caching</h3>
+        <div class="blk"><div class="lb">Context</div><p>API-heavy app, unreliable connectivity, screens must open instantly.</p></div>
+        <div class="blk"><div class="lb">Options</div><ul><li>A · In-memory cache</li><li>B · SharedPreferences</li><li>C · Room</li><li>D · File storage</li></ul></div>
+        <div class="dec">Decision → C · Room</div>
+        <div class="blk"><div class="lb">Reason</div><p>Structured queries, reactive observation, persistence across process death, enables offline-first.</p></div></div>
+      <div class="adr sr sr-up sd-1" style="--c:#4ade80"><div class="no">ADR-002</div><h3>WorkManager for uploads &amp; sync</h3>
+        <div class="blk"><div class="lb">Context</div><p>Media and records must reach the server even if the user leaves the app or loses signal.</p></div>
+        <div class="blk"><div class="lb">Options</div><ul><li>A · Plain coroutine in ViewModel</li><li>B · Foreground service</li><li>C · WorkManager</li></ul></div>
+        <div class="dec" style="border-color:#4ade80">Decision → C · WorkManager</div>
+        <div class="blk"><div class="lb">Reason</div><p>Survives process death and reboot, built-in constraints and backoff. Foreground service reserved for user-visible long tasks.</p></div></div>
+      <div class="adr sr sr-up" style="--c:#00B4FF"><div class="no">ADR-003</div><h3>Explicit state machine for BLE</h3>
+        <div class="blk"><div class="lb">Context</div><p>Multiple devices, frequent drops, Android 12+ permission differences.</p></div>
+        <div class="blk"><div class="lb">Options</div><ul><li>A · Callbacks + boolean flags</li><li>B · Sealed-class state machine exposed as StateFlow</li></ul></div>
+        <div class="dec" style="border-color:#00B4FF">Decision → B · State machine</div>
+        <div class="blk"><div class="lb">Reason</div><p>Illegal states become unrepresentable, reconnect logic is deterministic, and UI simply renders state.</p></div></div>
+      <div class="adr sr sr-up sd-1" style="--c:#ffcc00"><div class="no">ADR-004</div><h3>Idempotent money-moving calls</h3>
+        <div class="blk"><div class="lb">Context</div><p>Wallet recharge and session start must never be applied twice on retries or double taps.</p></div>
+        <div class="blk"><div class="lb">Options</div><ul><li>A · Disable button only</li><li>B · Client debounce + in-flight state + idempotency key</li></ul></div>
+        <div class="dec" style="border-color:#ffcc00">Decision → B · Layered protection</div>
+        <div class="blk"><div class="lb">Reason</div><p>UI guards are bypassable by retries and process restarts; an idempotency key makes the server the final authority.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ══ SDK INTEGRATIONS ══ -->
+  <section class="psec tint-b" id="integrations">
+    <div class="section-header sr sr-up">
+      <div>
+        <div class="section-label">// Third-party SDKs</div>
+        <h2 class="section-title">SDK Integration Experience</h2>
+        <div class="section-subtitle">From auth and payments to live calls and hardware</div>
+      </div>
+      <div class="section-count">10+</div>
+    </div>
+    <div class="sdk-grid">
+      <div class="sdk sr sr-up" style="--c:#00B4FF"><h3>Real-time</h3><ul><li>Agora RTC<small>Voice &amp; video calls</small></li><li>Agora RTM<small>Signalling / messaging</small></li><li>Socket.IO · WebSockets<small>Chat, live data</small></li></ul></div>
+      <div class="sdk sr sr-up sd-1" style="--c:#4ade80"><h3>Payments</h3><ul><li>Razorpay<small>Wallets, recharge</small></li><li>Stripe<small>Subscriptions, payments</small></li></ul></div>
+      <div class="sdk sr sr-up sd-2" style="--c:#ffcc00"><h3>Cloud / Backend</h3><ul><li>Firebase<small>FCM, Firestore, Crashlytics</small></li><li>OpenAI APIs<small>AI image customisation</small></li><li>REST / Retrofit<small>Everything else</small></li></ul></div>
+      <div class="sdk sr sr-up sd-3" style="--c:#e63c2f"><h3>Maps &amp; Hardware</h3><ul><li>Google Maps · Geocoding<small>Discovery, safety, fieldwork</small></li><li>BLE · GATT · USB<small>Wearables, audio devices</small></li><li>OEM vendor SDKs<small>Lighting, smart devices</small></li></ul></div>
+    </div>
+  </section>
+
+  <!-- ══ QUALITY: TESTING + CI/CD ══ -->
+  <section class="psec tint-r" id="quality">
+    <div class="section-header sr sr-up">
+      <div>
+        <div class="section-label">// Production Mindset</div>
+        <h2 class="section-title">Testing &amp; Delivery</h2>
+        <div class="section-subtitle">How I keep changes safe to ship</div>
+      </div>
+      <div class="section-count">QA</div>
+    </div>
+    <div class="q-grid">
+      <div class="q-card sr sr-up">
+        <h3>Testing approach</h3>
+        <p>Logic lives in ViewModels and use cases so it can be tested on the JVM, fast. A representative test for the debounced search above:</p>
+        <ul class="checks"><li>debounces rapid input</li><li>emits loading state</li><li>success &amp; empty result</li><li>error state</li><li>cancels stale requests</li></ul>
+        <details class="snippet" open style="--c:#e63c2f"><summary>SearchViewModelTest.kt</summary>
+<pre class="code" data-lang="kotlin">@Test fun `rapid input only triggers one search`() = runTest {
+  val repo = FakeSearchRepository()
+  val vm = SearchViewModel(repo)
+  val states = mutableListOf&lt;UiState&gt;()
+  backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.results.toList(states) }
+
+  "android".forEach { vm.onQueryChanged(vm.current + it); advanceTimeBy(100) }
+  advanceUntilIdle()
+
+  assertEquals(1, repo.searchCalls)                  // debounced
+  assertTrue(states.any { it is UiState.Loading })   // loading emitted
+  assertTrue(states.last() is UiState.Success)       // success
+}</pre></details>
+        <div class="chips" style="margin-top:14px"><span class="chip">JUnit</span><span class="chip">kotlinx-coroutines-test</span><span class="chip">Turbine</span><span class="chip">MockK</span><span class="chip">Fakes / test doubles</span><span class="chip">Compose UI tests</span><span class="chip">Espresso</span></div>
+      </div>
+      <div class="q-card sr sr-up sd-1">
+        <h3>Build &amp; release pipeline</h3>
+        <p>The workflow I aim for on every project — fast feedback on each push, reproducible signed builds, staged rollout.</p>
+        <div class="pipe" style="margin-bottom:22px"><span>git push</span><i>→</i><span>CI</span><i>→</i><span>Build</span><i>→</i><span>Unit tests</span><i>→</i><span>Lint</span><i>→</i><span>AAB / APK</span></div>
+        <ul class="checks">
+          <li>Build variants &amp; flavours (dev / staging / prod)</li>
+          <li>R8 shrinking + mapping files for Crashlytics</li>
+          <li>Release signing &amp; Play Store deployment</li>
+          <li>Firebase App Distribution for QA builds</li>
+          <li>Static analysis &amp; Gradle build-speed tuning</li>
+        </ul>
+        <div class="chips"><span class="chip">Gradle</span><span class="chip">GitHub Actions</span><span class="chip">Bitbucket Pipelines</span><span class="chip">Crashlytics</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TECHNICAL WRITING ══ -->
+  <section class="psec tint-v" id="writing">
+    <div class="section-header sr sr-up">
+      <div>
+        <div class="section-label">// Technical Writing</div>
+        <h2 class="section-title">Articles</h2>
+        <div class="section-subtitle">Five deep dives, each paired with a working implementation</div>
+      </div>
+      <div class="section-count">05</div>
+    </div>
+    <div class="art sr sr-up">
+      <details><summary><span class="an">01</span><div><h3>Building an Offline-First Android Application with Room + WorkManager</h3><div class="at"><span>Room</span><span>WorkManager</span><span>Sync</span></div></div><span class="ast">Outline ready</span></summary>
+        <div class="aout">Single source of truth, write-through to Room, a sync queue drained by WorkManager, and the edge cases that bite in production.<ul><li>Repository design: local-first reads, network as refresh</li><li>Constraints, retry and exponential backoff</li><li>Idempotency and conflict handling</li><li>Showing sync state honestly in the UI</li></ul></div></details>
+      <details><summary><span class="an">02</span><div><h3>Designing a Reliable BLE Connection Manager in Android</h3><div class="at"><span>BLE</span><span>GATT</span><span>StateFlow</span></div></div><span class="ast">Outline ready</span></summary>
+        <div class="aout">From scan to characteristic write — with a state machine that survives disconnects and Android 12+ permission changes.<ul><li>Connection state machine as sealed classes</li><li>Reconnect strategy and backoff</li><li>GATT quirks: <code>close()</code>, status 133, operation queueing</li><li>Exposing state to Compose</li></ul></div></details>
+      <details><summary><span class="an">03</span><div><h3>Debouncing vs Throttling in Android: When Should You Use Each?</h3><div class="at"><span>Flow</span><span>Coroutines</span><span>UX</span></div></div><span class="ast">Outline ready</span></summary>
+        <div class="aout">Two tools that look similar and solve opposite problems.<ul><li>Search → debounce; scroll / location → throttle (<code>sample</code>)</li><li>Click protection patterns</li><li>Testing time-based Flows with virtual time</li></ul></div></details>
+      <details><summary><span class="an">04</span><div><h3>Understanding Android Handler, Looper and MessageQueue</h3><div class="at"><span>Internals</span><span>Threading</span></div></div><span class="ast">Outline ready</span></summary>
+        <div class="aout">How the main thread actually processes work, why ANRs happen, and how coroutine dispatchers sit on top.<ul><li>Looper loop and message dispatch</li><li>Barriers, idle handlers and frame callbacks</li><li>What blocks the main thread</li></ul></div></details>
+      <details><summary><span class="an">05</span><div><h3>Optimizing Jetpack Compose Recomposition</h3><div class="at"><span>Compose</span><span>Performance</span></div></div><span class="ast">Outline ready</span></summary>
+        <div class="aout">How to find, measure and fix needless recomposition.<ul><li>Stability, <code>@Immutable</code>, strong skipping</li><li>State hoisting and <code>derivedStateOf</code></li><li>Layout Inspector recomposition counts</li></ul></div></details>
+    </div>
+  </section>
+
+  <!-- ══ GITHUB ══ -->
+  <section class="psec tint-b" id="github">
+    <div class="section-header sr sr-up">
+      <div>
+        <div class="section-label">// Open Source &amp; Code</div>
+        <h2 class="section-title">GitHub</h2>
+        <div class="section-subtitle">Live from the GitHub API</div>
+      </div>
+      <div class="section-count">&lt;/&gt;</div>
+    </div>
+    <div class="gh-head sr sr-up">
+      <div style="color:var(--muted);font-size:.9rem">Quality over stars — latest public repositories.</div>
+      <a class="btn-ghost" href="https://github.com/mandeepSingh-Dev" target="_blank" rel="noopener">View all on GitHub ↗</a>
+    </div>
+    <div class="gh-grid" id="ghGrid"><div class="gh-note">Loading repositories…</div></div>
+  </section>
+
+  <!-- ══ CURRENTLY EXPLORING ══ -->
+  <section class="psec tint-v" id="exploring">
+    <div class="explore">
+      <div class="sr sr-left">
+        <div class="section-label" style="margin-bottom:12px">// Currently Exploring</div>
+        <h2 class="section-title" style="font-size:clamp(2.6rem,5vw,4.2rem);margin-bottom:22px">Android Automotive &amp; the platform layer</h2>
+        <p>I'm going deeper into the layers beneath the app: <strong>AOSP, Binder IPC, the Car Service and Vehicle HAL</strong>. It's a natural extension of my work on a privileged system app (platform signing, priv-app deployment, vendor SDKs).</p>
+        <p>Honest label: this is active learning, not production experience yet. When I ship something real on AAOS it moves up into Projects.</p>
+      </div>
+      <div class="explore-chips sr sr-right"><span>Android Automotive OS</span><span>AOSP</span><span>Binder IPC</span><span>HAL / VHAL</span><span>Car Service</span><span>Car APIs</span></div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <section class="contact" id="contact">
+    <div class="section-label" style="margin-bottom:18px">// Contact</div>
+    <div class="big">Let's build<br>something.</div>
+    <p>Looking for a senior Android engineer for a complex product — real-time, hardware, offline-first or fintech? I'd like to hear about it.</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="mailto:mandeepsinghsaggu2@gmail.com" id="contactMail">Email me</a>
+      <a class="btn-ghost" href="https://www.linkedin.com/in/mandeep-singh-299935a2/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn-ghost" href="https://raw.githubusercontent.com/mandeepSingh-Dev/Portfolio_New/main/Mandeep_Resume1.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>
+    </div>
+  </section>
+
+  <!-- ══ CASE STUDY MODAL ══ -->
+  <div class="modal" id="csModal" role="dialog" aria-modal="true" aria-label="Case study"></div>
+
   <!-- ══ FOOTER ══ -->
   <div class="section-sep"></div>
   <footer class="site-footer">
-    <div class="footer-logo">Portilo<span>.</span></div>
+    <div class="footer-logo">Mandeep<span>.</span></div>
 
     <div class="footer-contact">
-      <a href="/cdn-cgi/l/email-protection#593438373d3c3c292a30373e312a383e3e2c6b193e34383035773a3634" class="footer-contact-item">
+      <a href="mailto:mandeepsinghsaggu2@gmail.com" class="footer-contact-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
-        <span class="__cf_email__" data-cfemail="503d313e3435352023393e373823313737256210373d31393c7e333f3d">[email&#160;protected]</span>
+        mandeepsinghsaggu2@gmail.com
       </a>
       <a href="tel:+919650226920" class="footer-contact-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.12 6.12l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -2253,14 +3175,15 @@
       <a href="https://github.com/mandeepSingh-Dev" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/mandeep-singh-299935a2/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://x.com/Mandeep18716153" target="_blank" rel="noopener">Twitter</a>
+      <a href="https://raw.githubusercontent.com/mandeepSingh-Dev/Portfolio_New/main/Mandeep_Resume1.pdf" target="_blank" rel="noopener">Resume</a>
     </div>
-    <div class="footer-copy">© 2025 Mandeep Singh · All Rights Reserved</div>
+    <div class="footer-copy">© 2026 Mandeep Singh · All Rights Reserved</div>
   </footer>
 
   <!-- Bottom accent bar -->
   <div class="bottom-bar"></div>
 
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  <script>
     // ── Hero visual is pure CSS — no canvas JS needed ──
 
     // ══════════════════════════════════════════════════
@@ -2307,6 +3230,9 @@
         { label: 'Git & GitHub',          cat: 'tool', icon: '<svg viewBox="0 0 24 24" fill="#F05033"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>' },
         { label: 'Razorpay / Stripe',     cat: 'tool', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#3395FF" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>' },
         { label: 'Socket.IO',             cat: 'tool', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72"/></svg>' },
+        { label: 'DataStore / Paging 3', cat: 'db', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>' },
+        { label: 'Compose Animations', cat: 'ui', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#00B4FF" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg>' },
+        { label: 'Navigation Component', cat: 'ui', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#00B4FF" stroke-width="1.8"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>' },
         { label: 'OpenAI APIs',           cat: 'tool', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#10A37F" stroke-width="1.8"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4v8M8 10h8"/></svg>' },
       ],
       track3: [
@@ -2520,6 +3446,470 @@
         sec.style.backgroundPositionY = `calc(50% + ${shift}px)`;
       });
     }, { passive: true });
+
+  </script>
+  <script>
+
+// ═══════════════════════════════════════════════════════════════
+// V2 — case studies, lab demos, architecture playground, GitHub
+// ═══════════════════════════════════════════════════════════════
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M3.18 23.76a2 2 0 0 0 2.17-.22l12.2-7.05-2.83-2.83-11.54 10.1zM.5 1.4A2 2 0 0 0 0 2.75v18.5a2 2 0 0 0 .5 1.35L.6 24l10.37-10.37v-.25L.6 1.38.5 1.4zM20.3 10.4l-2.92-1.69-3.18 3.18 3.18 3.18 2.95-1.7a2.01 2.01 0 0 0 0-2.97zM3.18.24l12.2 7.05-2.83 2.83L1.01.02A2 2 0 0 1 3.18.24z"/></svg>';
+
+  /* ───────────── FLOW DIAGRAM RENDERER ───────────── */
+  function renderFlow(steps, color) {
+    let n = 0, html = '<div class="flow" style="--c:' + (color || '#e63c2f') + '">';
+    steps.forEach((st, i) => {
+      const items = Array.isArray(st) ? st : [st];
+      html += '<div class="flow-row">' + items.map(t => {
+        const [a, b] = String(t).split('|');
+        return '<div class="flow-node" style="--c:' + (color || '#e63c2f') + ';animation-delay:' + (n++ * 0.09) + 's">' + esc(a) + (b ? '<small>' + esc(b) + '</small>' : '') + '</div>';
+      }).join('') + '</div>';
+      if (i < steps.length - 1) html += '<div class="flow-arrow"></div>';
+    });
+    return html + '</div>';
+  }
+
+  /* ───────────── CASE STUDY DATA ───────────── */
+  const CASES = [
+    {
+      id: 'astrojeet', title: 'AstroJeet', color: '#e63c2f', sub: 'Real-time Consultation Platform',
+      blurb: 'Astrologer consultation over chat, voice and video — two apps, wallet billing and push-driven calls.',
+      shows: ['Real-time', 'Agora', 'Socket.IO', 'Payments', 'Room', 'FCM', 'Deep links'],
+      role: 'Senior Android Developer', platform: 'Android · Customer app + Astrologer app',
+      stack: ['Kotlin', 'Java', 'MVVM', 'Agora', 'Socket.IO', 'Room', 'Razorpay', 'FCM', 'Retrofit'],
+      problem: 'Users need to reach astrologers through chat, voice and video, pay from a wallet, and trust that a paid session stays consistent — even when the app is backgrounded, the network drops or a call arrives while the app is closed.',
+      built: ['Real-time chat over Socket.IO', 'Agora voice / video consultation', 'Wallet and Razorpay payment flows', 'Incoming call & chat notifications (FCM)', 'Horoscope and Kundli API integration', 'Room-backed caching of feeds & history', 'Deep linking into sessions and profiles', 'Separate customer and astrologer apps'],
+      challenges: ['How do we keep session state intact when the app moves between foreground and background?', 'How do we recover from a network disconnect in the middle of a consultation?', 'How do we prevent duplicate payment or consultation requests from double taps and retries?'],
+      solution: 'A repository per feature exposes Flows built from Room first and the network second, so screens render instantly from cache. Socket.IO events and Agora callbacks are translated into immutable state in the ViewModel (StateFlow); session state is owned in one place rather than scattered across Activities. Money-moving and session-start actions go through a guarded path: debounced clicks, an in-flight flag in state and request identifiers the server can de-duplicate. FCM data messages wake the app for incoming calls.',
+      flow: ['Compose / XML UI', 'ViewModel|StateFlow UI state', 'Session & Wallet Repository', ['Socket.IO|chat events', 'Agora|RTC / RTM', 'REST + Razorpay'], 'Room|cache & history', 'FCM|wake-ups & call alerts'],
+      outcome: ['More reliable consultation sessions across backgrounding and reconnects', 'Fewer unnecessary API calls through cache-first screens', 'Faster perceived screen loading', 'A better offline experience for history and feeds'],
+      decisions: [
+        { q: 'Why Room?', a: 'Chat history, horoscope data and feeds should render instantly and survive process death. A structured, observable local store beats ad-hoc caches.' },
+        { q: 'Why Socket.IO?', a: 'Chat and session signalling need low-latency push with built-in reconnection and rooms — polling would be costly and slow.' },
+        { q: 'Why StateFlow?', a: 'Session state has a single owner and the UI renders it. Lifecycle-friendly and trivial to unit test.' },
+        { q: 'Why layered duplicate protection?', a: 'Disabling a button is not enough: retries and process restarts can replay actions. Client guards plus server idempotency make payments safe.' }],
+      links: [{ label: 'Play Store', url: 'https://play.google.com/store/search?q=Astrojeet&c=apps&hl=en_IN' }]
+    },
+    {
+      id: 'audix', title: 'Audix', color: '#00B4FF', sub: 'Online Hearing Test & Healthcare',
+      blurb: 'Hearing-care platform combining live video consultation, a custom hearing-test module and audio-device awareness.',
+      shows: ['Healthcare', 'Bluetooth', 'USB', 'Agora', 'MotionLayout', 'Hardware'],
+      role: 'Android Developer', platform: 'Android · Healthcare',
+      stack: ['Kotlin', 'Java', 'Agora', 'Socket.IO', 'MotionLayout', 'ConstraintLayout', 'Bluetooth / USB'],
+      problem: 'Patients needed to take a hearing test and consult an audiologist remotely. The experience depends on hardware (which headphones are connected), real-time communication quality and a guided, animated test flow that does not confuse non-technical users.',
+      built: ['Voice / video / chat consultation (Agora, Socket.IO)', 'Custom hearing-test module', 'Wallet-based session tracking', 'Bluetooth and USB audio-device detection', 'MotionLayout-driven guided test animations', 'Session history and reports'],
+      challenges: ['How do we know which audio output is active (speaker, wired, Bluetooth, USB) during a test?', 'How do we keep a live consultation stable when Bluetooth devices connect or disconnect mid-call?', 'How do we guide users through a multi-step test without overwhelming them?'],
+      solution: 'Audio-device state is observed centrally and surfaced to the ViewModel as a stream, so both the test module and the call screen react to connect/disconnect events. Real-time sessions use Agora with Socket.IO for signalling; wallet deductions are tracked per session. The test flow uses MotionLayout transitions to move users through steps with clear visual progress.',
+      flow: ['XML UI|ConstraintLayout + MotionLayout', 'ViewModel|state & events', 'Repository', ['Agora|voice / video', 'Socket.IO|signalling', 'REST|wallet & reports'], 'Audio device monitor|Bluetooth · USB · wired'],
+      outcome: ['A guided hearing test that reacts to the connected audio hardware', 'Stable consultations through device changes', 'Clear session and wallet tracking'],
+      decisions: [
+        { q: 'Why MotionLayout?', a: 'The test is a sequence of states with transitions between them — MotionLayout expresses that declaratively and keeps animation logic out of Kotlin.' },
+        { q: 'Why centralise device detection?', a: 'Multiple screens care about audio routing. One observer feeding state avoids duplicated receivers and inconsistent UI.' },
+        { q: 'Why Agora?', a: 'Reliable managed RTC with good mobile SDK support — let the team focus on the product, not media servers.' }],
+      links: [{ label: 'Play Store', url: 'https://play.google.com/store/apps/details?id=com.audix&hl=en_IN' }]
+    },
+    {
+      id: 'nxtq', title: 'NxtQ IoT', color: '#7F52FF', sub: 'Smart Device Integration (BLE)',
+      blurb: 'One companion app managing BLE smartwatches, earphones and RGB LED devices with auto-reconnect.',
+      shows: ['BLE', 'GATT', 'Multi-device', 'Auto-reconnect', 'StateFlow', 'Vendor SDK'],
+      role: 'Senior Android Developer', platform: 'Android · IoT / OEM',
+      stack: ['Kotlin', 'Java', 'BLE / GATT', 'Vendor SDKs', 'Coroutines', 'StateFlow'],
+      problem: 'An OEM client needed a single app to pair with and control several kinds of BLE devices — watches, earphones, RGB LED lighting — each with its own vendor SDK, while keeping them connected as users move, background the app or toggle Bluetooth, and complying with Android 12+ Bluetooth permissions.',
+      built: ['Scanning and pairing for multiple device types', 'Per-device connection management', 'Automatic reconnection', 'Android 12+ BLE permission handling', 'Vendor SDK integration behind a common interface', 'Reactive connection state exposed with StateFlow'],
+      challenges: ['How do we put different vendor SDKs behind one consistent API?', 'How do we reconnect reliably without leaking GATT clients or hammering the BT stack?', 'How do we handle the new BLUETOOTH_SCAN / BLUETOOTH_CONNECT permission model gracefully?'],
+      solution: 'Each device type has an adapter implementing a shared interface. A connection manager owns an explicit state machine per device (Idle → Scanning → Connecting → Connected → Reconnecting) and exposes it as StateFlow. Reconnects use capped backoff, the previous GATT is always closed first, and a permission layer requests the right runtime permissions by API level before scanning.',
+      flow: ['UI|Compose / XML', 'ViewModel|StateFlow', 'Device Manager|state machine per device', ['Watch adapter', 'Earphone adapter', 'RGB LED adapter'], 'Vendor SDK / BluetoothGatt', 'Device'],
+      outcome: ['One app, several device families', 'Automatic recovery from drops', 'Android 12+ compliant Bluetooth flow'],
+      decisions: [
+        { q: 'Why a state machine?', a: 'Boolean flags allow impossible combinations. Sealed states make reconnect logic deterministic and the UI a simple render of state.' },
+        { q: 'Why adapters per vendor?', a: 'Vendor SDKs differ wildly. An interface keeps the rest of the app vendor-agnostic and swaps are cheap.' },
+        { q: 'Why capped backoff?', a: 'Tight reconnect loops drain battery and can wedge the Bluetooth stack; capped exponential backoff recovers quickly without thrashing.' }],
+      links: []
+    },
+    {
+      id: 'houzez', title: 'Houzez', color: '#4ade80', sub: 'Offline-first Property Inspection',
+      blurb: 'Inspectors capture data and photos with no signal; everything syncs automatically when connectivity returns.',
+      shows: ['Offline-first', 'Room', 'WorkManager', 'Sync', 'Media uploads', 'Network recovery'],
+      role: 'Android Developer', platform: 'Android · Field operations',
+      stack: ['Kotlin', 'Java', 'Room', 'WorkManager', 'Image optimisation', 'REST'],
+      problem: 'Property inspectors work in basements, new builds and remote sites where connectivity is unreliable. Losing an inspection — or being blocked by a spinner — is unacceptable. Photos are large, and retries must not create duplicates.',
+      built: ['Offline-first inspection capture', 'Local persistence of forms and media references', 'Automatic background sync when network returns', 'Image compression before upload', 'Sync status shown per record', 'Retry with backoff'],
+      challenges: ['How do we let users keep working with zero connectivity?', 'How do we upload large photos reliably without blocking the UI?', 'How do we avoid duplicate records after retried or interrupted uploads?'],
+      solution: 'Room is the single source of truth: the UI only reads and writes locally. Each write marks a record pending and enqueues a unique WorkManager job constrained to network availability. The worker compresses media, pushes records using a client-generated ID (so retries are idempotent), and marks them synced. Exponential backoff handles flaky servers.',
+      flow: ['UI|reads local only', 'ViewModel', 'Inspection Repository', 'Room|source of truth · pending / synced', 'WorkManager|constraints · backoff', ['REST API|records', 'Media upload|compressed images']],
+      outcome: ['Work continues with no connectivity', 'No lost inspections', 'Automatic recovery once online'],
+      decisions: [
+        { q: 'Why Room as source of truth?', a: 'It decouples UI from network entirely: instant reads, offline writes, and an obvious place to track sync state.' },
+        { q: 'Why WorkManager over a service?', a: 'Sync must survive process death and reboot and respect constraints — exactly what WorkManager guarantees.' },
+        { q: 'Why client-generated IDs?', a: 'They turn retries into idempotent upserts, so an interrupted upload can never create duplicates.' }],
+      links: []
+    },
+    {
+      id: 'fotokad', title: 'Fotokad', color: '#F57C00', sub: 'B2B eCommerce · Saudi Market',
+      blurb: 'Bulk purchasing with dealer margin management and large bulk image downloads handled in a foreground service.',
+      shows: ['E-commerce', 'Foreground service', 'Bulk downloads', 'Storage', 'Payments'],
+      role: 'Android Developer', platform: 'Android · B2B commerce',
+      stack: ['Kotlin', 'Java', 'Razorpay', 'Foreground Services', 'Room', 'Media Storage APIs'],
+      problem: 'Dealers buy in bulk, manage their own margins and need to download large sets of product images to share with customers. Downloads take time and must not die when the user leaves the app, and file storage rules on modern Android make saving media non-trivial.',
+      built: ['Bulk purchasing flows', 'Dealer margin management', 'Bulk product-image downloads', 'Payments integration', 'Local persistence for catalogue and cart', 'Save to gallery via media storage APIs'],
+      challenges: ['How do we keep long bulk downloads alive when the app is backgrounded?', 'How do we save files correctly under scoped storage?', 'How do we keep margin and price calculations correct and consistent?'],
+      solution: 'Bulk downloads run in a foreground service with a progress notification, which is the right tool for user-visible, long-running work under background limits. Files are written through MediaStore / media storage APIs to respect scoped storage. Pricing and margin logic lives in one domain layer, not in the UI, so it is consistent and testable.',
+      flow: ['UI', 'ViewModel', 'Repository', ['Room|catalogue · cart', 'REST + Payments', 'Download Service|foreground'], 'MediaStore|scoped storage'],
+      outcome: ['Downloads that continue in the background', 'Gallery-ready media saved correctly', 'Consistent pricing & margin logic'],
+      decisions: [
+        { q: 'Why a foreground service?', a: 'The task is long, user-initiated and visible. Foreground service + notification is the sanctioned way to keep it running.' },
+        { q: 'Why MediaStore?', a: 'Scoped storage restricts direct file access; MediaStore is the supported API for saving user-visible media.' },
+        { q: 'Why a domain layer for pricing?', a: 'Money maths scattered through the UI is a bug factory. One tested place keeps it correct.' }],
+      links: []
+    },
+    {
+      id: 'laqshaya', title: 'Laqshaya', color: '#00b4b4', sub: 'Media Campaign Management',
+      blurb: 'Three-role app (client, admin, fieldworker) with location-based assignment, offline access and media proof uploads.',
+      shows: ['Multi-role', 'Location', 'Offline', 'WorkManager', 'Media', 'Workflows'],
+      role: 'Android Developer', platform: 'Android · Field operations',
+      stack: ['Kotlin', 'MVVM / Clean', 'Google Maps', 'WorkManager', 'Room', 'FCM'],
+      problem: 'Outdoor-media campaigns involve clients who want visibility, admins who assign work and fieldworkers who must prove it with geotagged photos — often on poor connectivity. Each role needs a different workflow on shared data.',
+      built: ['Role-based flows for client, admin and fieldworker', 'Real-time campaign and task status', 'Location-based task assignment', 'Media proof uploads', 'Offline access with background sync', 'Push notifications for assignments'],
+      challenges: ['How do we model three roles cleanly without three codebases?', 'How do we make location trustworthy when GPS is slow or unavailable?', 'How do we upload proof media reliably from the field?'],
+      solution: 'Clean Architecture separates domain use cases from role-specific presentation, so roles share data and logic but not screens. Location is collected lifecycle-aware with provider checks and fallbacks. Proof photos are stored locally first and uploaded by WorkManager with retries; Room keeps task data available offline.',
+      flow: ['Role-specific UI|client · admin · fieldworker', 'ViewModels', 'Use cases|shared domain', ['Room|offline tasks', 'Location|Maps · fallbacks', 'REST · FCM'], 'WorkManager|proof uploads'],
+      outcome: ['One architecture serving three workflows', 'Reliable proof uploads from the field', 'Useful offline access to tasks'],
+      decisions: [
+        { q: 'Why Clean Architecture here?', a: 'Three roles over shared business rules is exactly where a domain layer pays off — logic is written once and reused.' },
+        { q: 'Why local-first uploads?', a: 'The field is where connectivity fails. Persist first, upload in the background, report status honestly.' },
+        { q: 'Why lifecycle-aware location?', a: 'It stops updates when the screen is not visible, saving battery and avoiding stale callbacks.' }],
+      links: [{ label: 'Admin App · Play Store', url: 'https://play.google.com/store/apps/details?id=com.laqshaya.admin&hl=en_IN' }]
+    }
+  ];
+
+  /* ───────────── CASE CARDS ───────────── */
+  const grid = $('#csGrid');
+  if (grid) {
+    grid.innerHTML = CASES.map((c, i) =>
+      '<button class="cs-card sr sr-up sd-' + ((i % 3) + 1) + '" data-case="' + c.id + '" style="--c:' + c.color + '" aria-label="Open ' + esc(c.title) + ' case study">' +
+      '<div class="cs-no">CASE STUDY ' + String(i + 1).padStart(2, '0') + '</div>' +
+      '<h3>' + esc(c.title) + '</h3><div class="cs-sub">' + esc(c.sub) + '</div>' +
+      '<p>' + esc(c.blurb) + '</p><div class="cs-shows">Shows</div>' +
+      '<div class="chips">' + c.shows.map(s => '<span class="chip">' + esc(s) + '</span>').join('') + '</div>' +
+      '<span class="cs-open">Open case study <i>→</i></span></button>').join('');
+  }
+
+  /* ───────────── MODAL ───────────── */
+  const modal = $('#csModal');
+  let lastFocus = null;
+  function openCase(id, push) {
+    const c = CASES.find(x => x.id === id);
+    if (!c || !modal) return;
+    lastFocus = document.activeElement;
+    const li = a => '<ul class="m-list">' + a.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+    modal.innerHTML =
+      '<div class="modal-panel" style="--c:' + c.color + '">' +
+      '<button class="modal-close" aria-label="Close case study">✕</button>' +
+      '<div class="m-head"><div class="m-kicker">Case study</div><h2 class="m-title">' + esc(c.title) + '</h2><div class="m-tag">' + esc(c.sub) + '</div>' +
+      '<div class="m-meta"><div><em>Role</em><span>' + esc(c.role) + '</span></div><div><em>Platform</em><span>' + esc(c.platform) + '</span></div><div><em>Stack</em><span>' + esc(c.stack.join(' · ')) + '</span></div></div>' +
+      (c.links.length ? '<div class="m-links">' + c.links.map(l => '<a class="playstore-btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + PLAY + esc(l.label) + '</a>').join('') + '</div>' : '') +
+      '</div><div class="m-body">' +
+      '<div class="m-sec"><h4>The problem</h4><p>' + esc(c.problem) + '</p></div>' +
+      '<div class="m-sec"><h4>What I built</h4>' + li(c.built) + '</div>' +
+      '<div class="m-sec"><h4>Engineering challenges</h4><div class="m-q">' + c.challenges.map((q, i) => '<div><b>0' + (i + 1) + '</b><span>' + esc(q) + '</span></div>').join('') + '</div></div>' +
+      '<div class="m-sec"><h4>My solution</h4><p>' + esc(c.solution) + '</p></div>' +
+      '<div class="m-sec"><h4>Architecture</h4>' + renderFlow(c.flow, c.color) + '</div>' +
+      '<div class="m-sec"><h4>Outcome</h4>' + li(c.outcome).replace('m-list', 'm-list one') + '</div>' +
+      '<div class="m-sec"><h4>Technical decisions</h4><div class="m-decisions">' + c.decisions.map((d, i) => '<div><h5><span>0' + (i + 1) + '</span>' + esc(d.q) + '</h5><p>' + esc(d.a) + '</p></div>').join('') + '</div></div>' +
+      '<div class="m-note">Qualitative outcomes only — numbers are added where they have been measured. Screenshots and store listings are linked above where public.</div>' +
+      '</div></div>';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    modal.scrollTop = 0;
+    $('.modal-close', modal).focus();
+    if (push !== false) { try { history.replaceState(null, '', '#case-' + id); } catch (e) {} }
+  }
+  function closeCase() {
+    if (!modal || !modal.classList.contains('open')) return;
+    modal.classList.remove('open'); modal.innerHTML = '';
+    document.body.style.overflow = '';
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener('click', e => {
+    const open = e.target.closest('[data-case]');
+    if (open) { e.preventDefault(); openCase(open.dataset.case); return; }
+    if (e.target.closest('.modal-close') || e.target === modal) closeCase();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCase(); });
+  if (location.hash.startsWith('#case-')) openCase(location.hash.slice(6), false);
+
+  /* "Case study" buttons injected into matching project cards */
+  const nameMap = { 'astrojeet': 'astrojeet', 'audix': 'audix', 'nxtq iot': 'nxtq', 'houzez': 'houzez', 'fotokad': 'fotokad', 'laqshaya': 'laqshaya' };
+  $$('.project-card').forEach(card => {
+    const t = ($('.project-title', card) || {}).textContent;
+    const id = t && nameMap[t.trim().toLowerCase()];
+    if (!id) return;
+    let box = $('.playstore-links', card);
+    if (!box) { box = document.createElement('div'); box.className = 'playstore-links'; card.appendChild(box); }
+    const b = document.createElement('button');
+    b.className = 'case-link'; b.dataset.case = id; b.textContent = 'Case study ↗';
+    box.prepend(b);
+  });
+  $$('.project-num').forEach(el => { el.textContent = el.textContent.replace(/\/\s*\d+/, '/ 16'); });
+
+  /* ───────────── CODE HIGHLIGHT ───────────── */
+  function hl(src) {
+    const re = /(\/\/[^\n]*)|("(?:\\.|[^"\\])*")|\b(class|fun|val|var|object|sealed|interface|data|override|suspend|return|if|else|try|catch|is|in|private|import|when|by|forEach)\b|\b(\d[\d_]*L?)\b|\b([a-zA-Z_]\w*)(?=\()/g;
+    let out = '', last = 0, m;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'n' : 'f';
+      out += '<span class="' + cls + '">' + esc(m[0]) + '</span>';
+      last = re.lastIndex;
+    }
+    return out + esc(src.slice(last));
+  }
+  $$('pre.code').forEach(p => { p.innerHTML = hl(p.textContent); });
+
+  /* ───────────── LOG HELPER ───────────── */
+  const stamp = () => { const d = new Date(); return d.toLocaleTimeString([], { hour12: false }) + '.' + String(d.getMilliseconds()).padStart(3, '0').slice(0, 2); };
+  function logTo(el, msg, cls) {
+    if (el.firstElementChild && el.firstElementChild.dataset.init) el.innerHTML = '';
+    const line = document.createElement('div');
+    line.innerHTML = '<span class="t">' + stamp() + '</span> <span class="' + (cls || '') + '">' + esc(msg) + '</span>';
+    el.appendChild(line);
+    while (el.children.length > 80) el.removeChild(el.firstChild);
+    el.scrollTop = el.scrollHeight;
+  }
+  $$('.log').forEach(l => { if (l.firstElementChild) l.firstElementChild.dataset.init = '1'; });
+
+  /* ───────────── DEMO 1 · DEBOUNCE ───────────── */
+  (function () {
+    const input = $('#dbInput'); if (!input) return;
+    const keysEl = $('#dbKeys'), callsEl = $('#dbCalls'), log = $('#dbLog');
+    let keys = 0, calls = 0, timer = null;
+    input.addEventListener('input', () => {
+      keys++; keysEl.textContent = keys;
+      if (timer) { clearTimeout(timer); logTo(log, '↳ keystroke — previous pending call cancelled', 'warn'); }
+      else logTo(log, '↳ keystroke — timer started (400 ms)', '');
+      const q = input.value.trim();
+      timer = setTimeout(() => {
+        timer = null;
+        if (!q) { logTo(log, 'empty query — no request', ''); return; }
+        calls++; callsEl.textContent = calls;
+        logTo(log, 'GET /search?q=' + q + '   ✓ request sent', 'ok');
+      }, 400);
+    });
+  })();
+
+  /* ───────────── DEMO 2 · OFFLINE SYNC ───────────── */
+  (function () {
+    const netBtn = $('#osNet'); if (!netBtn) return;
+    const addBtn = $('#osAdd'), flakyBtn = $('#osFlaky'), qEl = $('#osQueue'), log = $('#osLog');
+    let online = true, flaky = false, recs = [], seq = 0, syncing = false;
+    function draw() {
+      qEl.innerHTML = recs.length ? recs.map(r => '<span class="qitem ' + r.s + '">' + esc(r.n) + ' · ' + r.s + '</span>').join('') : '<span class="qitem" style="opacity:.5">empty</span>';
+    }
+    async function sync(attempt) {
+      if (syncing) return;
+      const pending = recs.filter(r => r.s === 'pending');
+      if (!pending.length) return;
+      if (!online) { logTo(log, 'Worker deferred — constraint NETWORK_CONNECTED not met', 'warn'); return; }
+      syncing = true;
+      logTo(log, 'SyncWorker started (attempt ' + attempt + ') — ' + pending.length + ' record(s)', 'info');
+      await new Promise(r => setTimeout(r, 900));
+      if (!online) { syncing = false; logTo(log, 'Network lost mid-sync → Result.retry()', 'err'); return; }
+      if (flaky && attempt === 1) {
+        flaky = false; flakyBtn.textContent = 'Flaky server: off'; flakyBtn.classList.remove('on');
+        syncing = false;
+        const wait = 2;
+        logTo(log, 'Server 503 → Result.retry() · backoff ' + wait + ' s', 'err');
+        setTimeout(() => sync(2), wait * 1000);
+        return;
+      }
+      pending.forEach(r => { r.s = 'synced'; });
+      draw();
+      logTo(log, 'Pushed ' + pending.length + ' record(s) using clientId (idempotent) ✓', 'ok');
+      syncing = false;
+    }
+    netBtn.addEventListener('click', () => {
+      online = !online;
+      netBtn.textContent = online ? '● Online' : '○ Offline';
+      netBtn.classList.toggle('on', online);
+      logTo(log, online ? 'Network available' : 'Network lost — app keeps working from Room', online ? 'ok' : 'warn');
+      if (online) sync(1);
+    });
+    addBtn.addEventListener('click', () => {
+      recs.push({ n: 'Inspection #' + (++seq), s: 'pending' }); draw();
+      logTo(log, 'Saved Inspection #' + seq + ' to Room (status = pending) — UI updated instantly', 'ok');
+      sync(1);
+    });
+    flakyBtn.addEventListener('click', () => {
+      flaky = !flaky; flakyBtn.textContent = 'Flaky server: ' + (flaky ? 'on' : 'off'); flakyBtn.classList.toggle('on', flaky);
+    });
+    draw();
+  })();
+
+  /* ───────────── DEMO 3 · BLE STATE MACHINE ───────────── */
+  (function () {
+    const pill = $('#bleState'); if (!pill) return;
+    const sm = $('#bleSm'), log = $('#bleLog'), bC = $('#bleConnect'), bD = $('#bleDrop'), bX = $('#bleDisc');
+    let timers = [], attempt = 0;
+    const cls = { Idle: 's-idle', Scanning: 's-scan', Connecting: 's-conn', Connected: 's-ok', Reconnecting: 's-reconn' };
+    function set(s, label) {
+      pill.className = 'state-pill ' + cls[s];
+      $('span', pill).textContent = label || s;
+      $$('#bleSm span').forEach(x => x.classList.toggle('cur', x.dataset.s === s));
+      bC.disabled = s !== 'Idle'; bD.disabled = s !== 'Connected'; bX.disabled = s === 'Idle';
+    }
+    const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    function connected() {
+      attempt = 0; set('Connected');
+      logTo(log, 'onConnectionStateChange → STATE_CONNECTED', 'ok');
+      logTo(log, 'discoverServices() → 3 services, 7 characteristics', 'info');
+      logTo(log, 'StateFlow emits Connected(services) → Compose renders', 'ok');
+    }
+    function reconnect() {
+      attempt++;
+      const wait = Math.min(1000 * Math.pow(2, attempt - 1), 8000);
+      set('Reconnecting', 'Reconnecting · attempt ' + attempt);
+      logTo(log, 'Backoff ' + (wait / 1000) + ' s before attempt ' + attempt + ' (capped at 8 s)', 'warn');
+      later(() => {
+        logTo(log, 'Attempt ' + attempt + ': connectGatt() on a fresh client', '');
+        later(() => { if (attempt < 2) { logTo(log, 'Attempt ' + attempt + ' failed (status 133) → close() GATT, retry', 'err'); reconnect(); } else connected(); }, 900);
+      }, wait);
+    }
+    bC.addEventListener('click', () => {
+      clear(); set('Scanning'); logTo(log, 'startScan() — filter by service UUID', 'info');
+      later(() => { logTo(log, 'Found "NXT-Band-4F" rssi -58 dBm', ''); set('Connecting'); logTo(log, 'connectGatt(autoConnect=false)', ''); later(connected, 1000); }, 1000);
+    });
+    bD.addEventListener('click', () => { clear(); logTo(log, 'Link lost (supervision timeout) → g.close()', 'err'); attempt = 0; reconnect(); });
+    bX.addEventListener('click', () => { clear(); attempt = 0; logTo(log, 'disconnect() + close() — user initiated, no reconnect', 'warn'); set('Idle'); });
+    set('Idle');
+  })();
+
+  /* ───────────── DEMO 4 · LIFECYCLE ───────────── */
+  (function () {
+    const btns = $$('[data-lc]'); if (!btns.length) return;
+    const log = $('#lcLog'), stEl = $('#lcState'), vmEl = $('#lcVm');
+    let st = 'DESTROYED', vm = '—', killed = false;
+    const colors = { RESUMED: '#4ade80', STOPPED: '#ffcc00', DESTROYED: '#ff7a5c', KILLED: '#ff7a5c' };
+    function render() {
+      stEl.textContent = st; stEl.style.color = colors[st] || '#fff'; vmEl.textContent = vm;
+      const ok = { launch: st === 'DESTROYED' || st === 'KILLED', home: st === 'RESUMED', return: st === 'STOPPED', rotate: st === 'RESUMED', back: st === 'RESUMED', kill: st === 'STOPPED' };
+      btns.forEach(b => { b.disabled = !ok[b.dataset.lc]; });
+    }
+    const cb = (arr, c) => arr.forEach(x => logTo(log, x, c || ''));
+    const actions = {
+      launch() {
+        if (killed) { cb(['onCreate(savedInstanceState ≠ null)'], 'info'); logTo(log, 'New process: ViewModel re-created, SavedStateHandle restored the saved state', 'ok'); vm = 'recreated + restored'; killed = false; }
+        else { cb(['onCreate(null)'], 'info'); vm = 'created'; }
+        cb(['onStart', 'onResume']); st = 'RESUMED';
+      },
+      home() { cb(['onPause', 'onSaveInstanceState', 'onStop']); st = 'STOPPED'; logTo(log, 'App in background — process may be killed any time', 'warn'); },
+      return() { cb(['onRestart', 'onStart', 'onResume']); st = 'RESUMED'; },
+      rotate() { cb(['onPause', 'onSaveInstanceState', 'onStop', 'onDestroy'], 'warn'); logTo(log, '— configuration change: new Activity instance —', 'info'); cb(['onCreate(savedInstanceState ≠ null)', 'onStart', 'onResume']); vm = 'retained ✓ (same instance)'; st = 'RESUMED'; },
+      back() { cb(['onPause', 'onStop', 'onDestroy'], 'warn'); logTo(log, 'ViewModel.onCleared() — scope cancelled', 'err'); vm = 'cleared'; st = 'DESTROYED'; },
+      kill() { logTo(log, '☠ System kills the process to reclaim memory — no callbacks run', 'err'); vm = 'lost'; st = 'KILLED'; killed = true; }
+    };
+    btns.forEach(b => b.addEventListener('click', () => { logTo(log, '▸ ' + b.textContent, 'info'); actions[b.dataset.lc](); render(); }));
+    render();
+  })();
+
+  /* ───────────── DEMO 5 · STARTUP STEPPER ───────────── */
+  (function () {
+    const box = $('#suSteps'); if (!box) return;
+    const STEPS = [
+      ['1 · Launcher', 'User taps the icon. Launcher asks system_server (ActivityTaskManager) to start your launcher Activity.'],
+      ['2 · Zygote fork', 'The system forks a new process from Zygote, which already has the framework classes preloaded — this is why the cold start is fast at all.'],
+      ['3 · ActivityThread.main', 'The app\'s main thread is born, the Looper starts and the system binds your Application.'],
+      ['4 · Application.onCreate ⏱', 'Your code runs for the first time: DI graph, analytics, SDK init. A common startup bottleneck — lazy-initialise what you can.'],
+      ['5 · Activity.onCreate → setContent', 'The Activity is created and Compose\'s first composition begins. Keep the first screen light.'],
+      ['6 · First frame ⏱', 'Measure, layout, draw — "time to initial display". Heavy first composition delays this.'],
+      ['7 · Fully drawn', 'After data loads, call reportFullyDrawn() — "time to full display" is what users feel.']
+    ];
+    box.innerHTML = STEPS.map(s => '<div class="step"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>').join('');
+    const els = $$('.step', box); let i = -1, auto = null;
+    function show() { els.forEach((e, k) => { e.classList.toggle('done', k < i); e.classList.toggle('cur', k === i); }); }
+    function next() { if (i < els.length - 1) { i++; show(); } else stop(); }
+    function stop() { clearInterval(auto); auto = null; $('#suAuto').textContent = '▶ Auto-play'; }
+    $('#suNext').addEventListener('click', next);
+    $('#suReset').addEventListener('click', () => { stop(); i = -1; show(); });
+    $('#suAuto').addEventListener('click', () => { if (auto) { stop(); return; } if (i >= els.length - 1) i = -1; $('#suAuto').textContent = '❚❚ Pause'; next(); auto = setInterval(next, 1300); });
+  })();
+
+  /* ───────────── ARCHITECTURE PLAYGROUND ───────────── */
+  (function () {
+    const tabsEl = $('#archTabs'); if (!tabsEl) return;
+    const A = [
+      { k: 'MVVM', c: '#e63c2f', t: 'MVVM', d: 'The default shape for most screens: UI renders state, ViewModel owns it, Repository hides where data comes from.', b: ['<b>UI</b> observes a single StateFlow and sends events up', '<b>ViewModel</b> survives rotation, holds UI state', '<b>Repository</b> merges local and remote sources'], f: ['UI|Compose / XML', 'ViewModel|StateFlow', 'Repository', 'Data sources|Room · Retrofit'] },
+      { k: 'Clean', c: '#7F52FF', t: 'Clean Architecture', d: 'When business rules are shared or complex — multi-role apps, pricing, payments — a domain layer keeps them independent of Android.', b: ['<b>Domain</b> has use cases and entities, zero Android imports', '<b>Data</b> implements domain interfaces', 'Dependencies point inward — easy to test'], f: ['Presentation|UI · ViewModel', 'Domain|use cases · entities', 'Data|repositories · sources'] },
+      { k: 'Offline-first', c: '#4ade80', t: 'Offline-first', d: 'The UI only ever reads the local database. The network refreshes it in the background.', b: ['Room is the <b>single source of truth</b>', 'Writes are local first, then synced', 'WorkManager handles retries with backoff'], f: ['UI', 'Repository', ['Room|truth', 'Network|refresh'], 'Sync|WorkManager'] },
+      { k: 'Real-time chat', c: '#00B4FF', t: 'Real-time chat', d: 'Sockets deliver live events, but the UI is driven by the database so it works when the socket is down.', b: ['Socket events are written to Room, UI observes Room', 'Outgoing messages queue locally with delivery state', 'FCM wakes the app when it is not running'], f: ['UI', 'ViewModel', 'Chat Repository', ['Socket|realtime', 'Room|cache'], 'FCM|background wake-ups'] },
+      { k: 'BLE', c: '#ffcc00', t: 'BLE device layer', d: 'Hardware is hidden behind a manager exposing state, so UI code never touches GATT directly.', b: ['Explicit connection <b>state machine</b>', 'Operation queue — GATT allows one op at a time', 'Permissions requested per API level'], f: ['Compose UI', 'ViewModel|StateFlow', 'BLE Manager|state machine', 'BluetoothGatt', 'Device'] }
+    ];
+    tabsEl.innerHTML = A.map((a, i) => '<button class="filter-btn' + (i ? '' : ' active') + '" data-a="' + i + '">' + esc(a.k) + '</button>').join('');
+    function show(i) {
+      const a = A[i];
+      $$('#archTabs .filter-btn').forEach((b, k) => b.classList.toggle('active', k === i));
+      $('#archInfo').innerHTML = '<h3 style="color:' + a.c + '">' + esc(a.t) + '</h3><p>' + esc(a.d) + '</p><ul>' + a.b.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+      $('#archFlow').innerHTML = renderFlow(a.f, a.c);
+    }
+    tabsEl.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) show(+b.dataset.a); });
+    show(0);
+  })();
+
+  /* ───────────── GITHUB (live) ───────────── */
+  (function () {
+    const g = $('#ghGrid'); if (!g) return;
+    fetch('https://api.github.com/users/mandeepSingh-Dev/repos?per_page=100&sort=pushed')
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(list => {
+        const repos = list.filter(r => !r.fork).sort((a, b) => (b.stargazers_count - a.stargazers_count) || (new Date(b.pushed_at) - new Date(a.pushed_at))).slice(0, 6);
+        if (!repos.length) throw new Error('none');
+        g.innerHTML = repos.map(r =>
+          '<a class="gh-repo sr-done" href="' + esc(r.html_url) + '" target="_blank" rel="noopener"><h3>' + esc(r.name) + '</h3><p>' + esc(r.description || 'No description yet.') + '</p>' +
+          '<div class="meta">' + (r.language ? '<span>● ' + esc(r.language) + '</span>' : '') + '<span>★ ' + r.stargazers_count + '</span><span>⑂ ' + r.forks_count + '</span></div></a>').join('');
+      })
+      .catch(() => { g.innerHTML = '<div class="gh-note">Couldn\'t load repositories right now — see everything at github.com/mandeepSingh-Dev.</div>'; });
+  })();
+
+  /* ───────────── COUNTERS ───────────── */
+  (function () {
+    const els = $$('.stat-num'); if (!els.length) return;
+    const run = el => {
+      const to = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
+      (function tick(t) { const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e) + (p === 1 ? suf : ''); if (p < 1) requestAnimationFrame(tick); })(t0);
+    };
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } }), { threshold: .4 });
+    els.forEach(e => io.observe(e));
+    setTimeout(() => els.forEach(e => { if (e.textContent === '0') { e.textContent = e.dataset.count + (e.dataset.suffix || ''); } }), 4000);
+  })();
+
+  /* ───────────── NAV (mobile toggle + scroll-spy) ───────────── */
+  (function () {
+    const nav = $('nav'), tg = $('.nav-toggle');
+    if (tg) tg.addEventListener('click', () => { nav.classList.toggle('open'); tg.setAttribute('aria-expanded', nav.classList.contains('open')); });
+    $$('.nav-links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+    const links = {}; $$('.nav-links a').forEach(a => { links[a.getAttribute('href').slice(1)] = a; });
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) { Object.values(links).forEach(l => l.classList.remove('active')); if (links[en.target.id]) links[en.target.id].classList.add('active'); }
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(links).forEach(id => { const s = document.getElementById(id); if (s) io.observe(s); });
+  })();
+
+  /* Reveal observer for every .sr element (covers JS-generated cards the page's first observer never saw) */
+  (function () {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('sr-done'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -40px 0px' });
+    $$('.sr:not(.sr-done)').forEach(e => io.observe(e));
+  })();
+
+  /* Safety net: never leave scroll-reveal content hidden */
+  setTimeout(() => $$('.sr:not(.sr-done)').forEach(e => { const r = e.getBoundingClientRect(); if (r.top < innerHeight * 1.2) e.classList.add('sr-done'); }), 2500);
+  window.addEventListener('scroll', () => { $$('.sr:not(.sr-done)').forEach(e => { if (e.getBoundingClientRect().top < innerHeight * 0.95) e.classList.add('sr-done'); }); }, { passive: true });
+})();
 
   </script>
 </body>
