@@ -1712,6 +1712,17 @@
     .exp-impact li { font-family: 'Space Mono', monospace; font-size: .64rem; color: #b5b5b5; display: flex; gap: 10px; }
     .exp-impact li::before { content: '✓'; color: #4ade80; }
     @media (max-width: 860px) { .projects-grid { grid-template-columns: 1fr; } }
+
+    /* ═══ V3 ADDITIONS — Cross-platform (KMP / CMP & Flutter) ═══ */
+    .xgrid.two { grid-template-columns: repeat(2, 1fr); }
+    .status.live { border-color: rgba(74,222,128,.4); color: #4ade80; }
+    .status.wip  { border-color: rgba(0,180,255,.4); color: #00B4FF; }
+    .cp-platforms { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .cp-platforms span { font-family: 'Space Mono', monospace; font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; border: 1px solid color-mix(in srgb, var(--c) 45%, var(--border)); color: color-mix(in srgb, var(--c) 70%, #fff); background: color-mix(in srgb, var(--c) 8%, transparent); }
+    .pp ul.cp-points { list-style: none; display: grid; gap: 7px; margin-bottom: 18px; }
+    .pp ul.cp-points li { position: relative; padding-left: 16px; font-size: .8rem; line-height: 1.65; color: #bdbdbd; }
+    .pp ul.cp-points li::before { content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 1px; background: var(--c); }
+    @media (max-width: 860px) { .xgrid.two { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -1740,7 +1751,7 @@
     <div class="logo">Mandeep<span>.</span></div>
 
     <div class="nav-links" id="navLinks">
-      <a href="#expertise">Expertise</a><a href="#featured">Case Studies</a><a href="#lab">Lab</a><a href="#projects">Projects</a>
+      <a href="#expertise">Expertise</a><a href="#featured">Case Studies</a><a href="#lab">Lab</a><a href="#projects">Projects</a><a href="#crossplatform">KMP / Flutter</a>
       <a href="#experience">Experience</a><a href="#personal">Builds</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
     </div>
 
@@ -1772,7 +1783,7 @@
           <a class="btn-ghost" href="https://github.com/mandeepSingh-Dev" target="_blank" rel="noopener">GitHub ↗</a>
           <a class="btn-ghost" href="https://www.linkedin.com/in/mandeep-singh-299935a2/" target="_blank" rel="noopener">LinkedIn ↗</a>
         </div>
-        <div class="hero-spec"><span>Kotlin</span><span>Jetpack Compose</span><span>Clean Architecture</span><span>Coroutines</span><span>Room</span><span>BLE</span><span>Real-time</span><span>Background processing</span></div>
+        <div class="hero-spec"><span>Kotlin</span><span>Jetpack Compose</span><span>Clean Architecture</span><span>Coroutines</span><span>Room</span><span>BLE</span><span>Real-time</span><span>Background processing</span><span>KMP / Compose Multiplatform</span><span>Flutter</span></div>
       </div>
 
       <div class="hero-bottom">
@@ -1904,6 +1915,20 @@
       <span class="rm-step">WorkManager</span>
     </div>
     <p class="rm-note sr sr-up">Lifecycle-aware, testable, scalable Android — with concurrency (StateFlow, SharedFlow, Channels) and lifecycle (ViewModel, SavedStateHandle, process death) handled deliberately.</p>
+
+    <div class="sub-head sr sr-up"><b>//</b> Cross-platform — Kotlin Multiplatform &amp; Flutter</div>
+    <div class="xgrid two">
+      <div class="xcard sr sr-up" style="--c:#7F52FF">
+        <div class="xicon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="9" height="16" rx="2"/><rect x="13" y="4" width="9" height="16" rx="2"/><path d="M6.5 17h0M17.5 17h0"/></svg></div>
+        <h3>Kotlin Multiplatform · Compose Multiplatform</h3><div class="xtag">One Kotlin codebase — shared UI, networking and persistence — shipping natively on Android and iOS.</div>
+        <div class="chips"><span class="chip">Kotlin Multiplatform (KMP)</span><span class="chip">Compose Multiplatform</span><span class="chip">Shared UI (commonMain)</span><span class="chip">expect / actual</span><span class="chip">Ktor Client</span><span class="chip">Room (KMP)</span><span class="chip">Koin</span><span class="chip">Coroutines / Flow</span><span class="chip">Native iOS interop</span><span class="chip">Xcode · iOS simulator / IPA</span></div>
+      </div>
+      <div class="xcard sr sr-up sd-1" style="--c:#00B4FF">
+        <div class="xicon"><svg viewBox="0 0 24 24"><path d="M14 3L4 13l3 3L20 3h-6zM14 12l-5 5 5 5h6l-5-5 5-5h-6z"/></svg></div>
+        <h3>Flutter</h3><div class="xtag">Production Flutter apps with reactive state, modular routing and clean dependency injection.</div>
+        <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">GetX state management</span><span class="chip">GetX routing</span><span class="chip">GetX DI / bindings</span><span class="chip">REST APIs</span><span class="chip">Firebase</span><span class="chip">Responsive widgets</span></div>
+      </div>
+    </div>
   </section>
 
   <!-- ══ FEATURED CASE STUDIES ══ -->
@@ -2827,6 +2852,85 @@ private val callback = object : BluetoothGattCallback() {
     </div>
   </section>
 
+  <!-- ══ CROSS-PLATFORM PROJECTS (KMP / CMP & FLUTTER) ══ -->
+  <section class="psec tint-v" id="crossplatform">
+    <div class="section-header sr sr-up">
+      <div>
+        <div class="section-label">// Cross-Platform</div>
+        <h2 class="section-title">KMP &amp; Flutter Projects</h2>
+        <div class="section-subtitle">Compose Multiplatform and Flutter — one codebase, Android &amp; iOS</div>
+      </div>
+      <div class="section-count">03</div>
+    </div>
+    <p class="sec-intro sr sr-up">Beyond native Android, I ship shared-code apps: Compose Multiplatform for a single Kotlin UI on Android and iOS, and Flutter with GetX for production client work.</p>
+
+    <div class="pp-grid">
+      <div class="pp sr sr-up" style="--c:#7F52FF">
+        <div class="pp-top"><span class="pp-no">01 / COMPOSE MULTIPLATFORM</span><span class="status live">Built</span></div>
+        <h3>DineBite</h3><div class="pp-sub">Restaurant app · Android &amp; iOS</div>
+        <div class="cp-platforms"><span>Android</span><span>iOS</span><span>KMP · CMP</span></div>
+        <p>A cross-platform restaurant app where UI, networking and the local database are all written once in Kotlin and run natively on both platforms.</p>
+        <ul class="cp-points">
+          <li>Shared Compose Multiplatform UI in commonMain</li>
+          <li>Ktor Client networking and Room persistence shared across targets</li>
+          <li>expect / actual abstractions for platform APIs and native library interop</li>
+          <li>Xcode iOS simulator runs and IPA builds alongside Android releases</li>
+        </ul>
+<pre>Compose Multiplatform UI (commonMain)
+→ ViewModel → Repository
+→ Ktor Client ⇄ Room (KMP)
+→ expect/actual → androidMain | iosMain</pre>
+        <div class="chips"><span class="chip">Kotlin Multiplatform</span><span class="chip">Compose Multiplatform</span><span class="chip">Ktor</span><span class="chip">Room KMP</span><span class="chip">Coroutines / Flow</span><span class="chip">expect / actual</span><span class="chip">Xcode</span></div>
+        <div class="repo">Android · iOS</div>
+      </div>
+
+      <div class="pp sr sr-up sd-1" style="--c:#e63c2f">
+        <div class="pp-top"><span class="pp-no">02 / COMPOSE MULTIPLATFORM</span><span class="status wip">Release prep</span></div>
+        <h3>Collage Studio</h3><div class="pp-sub">Collage &amp; photo editor · KMP</div>
+        <div class="cp-platforms"><span>Android</span><span>iOS</span><span>KMP · CMP</span></div>
+        <p>A collage and photo-editing app built with Kotlin Multiplatform and Compose Multiplatform, with grid layouts, a free-form scrapbook editor and a manual background remover.</p>
+        <ul class="cp-points">
+          <li>Grid collage editor with shape / grid templates by image count</li>
+          <li>Freestyle scrapbook mode as a separate editor screen</li>
+          <li>Remove Background: brush / eraser with size &amp; offset, checkerboard preview, undo / redo</li>
+          <li>Transparent PNG export</li>
+        </ul>
+<pre>Compose Multiplatform UI
+→ Grid Editor | Freestyle Editor | BG Remover
+→ shared state (StateFlow) + undo/redo stack
+→ Canvas render → PNG export</pre>
+        <div class="chips"><span class="chip">Kotlin Multiplatform</span><span class="chip">Compose Multiplatform</span><span class="chip">Compose Canvas</span><span class="chip">Gestures</span><span class="chip">StateFlow</span><span class="chip">Image processing</span></div>
+        <div class="repo">Production release in progress</div>
+      </div>
+
+      <div class="pp sr sr-up" style="--c:#00B4FF">
+        <div class="pp-top"><span class="pp-no">03 / FLUTTER</span><span class="status live">Production</span></div>
+        <h3>Flutter Client Apps</h3><div class="pp-sub">Production apps at AppsInvo · Dart</div>
+        <div class="cp-platforms"><span>Android</span><span>iOS</span><span>Flutter</span></div>
+        <p>Built and maintained production Flutter applications for client projects, structured around GetX for reactive state, routing and dependency injection.</p>
+        <ul class="cp-points">
+          <li>Reactive state management with GetX controllers and observables</li>
+          <li>Modular routing with named routes and bindings</li>
+          <li>Dependency injection through GetX bindings</li>
+          <li>REST API integration and Firebase services</li>
+        </ul>
+<pre>Widgets (View)
+→ GetX Controller (Rx state)
+→ Repository / Services
+→ REST API · Firebase</pre>
+        <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">GetX</span><span class="chip">REST APIs</span><span class="chip">Firebase</span></div>
+        <div class="repo">Client work · Android &amp; iOS</div>
+      </div>
+
+      <div class="pp sr sr-up sd-1" style="--c:#4ade80; justify-content:center; text-align:center; align-items:center;">
+        <div class="pp-no" style="margin-bottom:14px">ONE CODEBASE · TWO PLATFORMS</div>
+        <h3 style="font-size:2rem">Native Android depth, cross-platform reach</h3>
+        <p style="margin:14px 0 24px;max-width:360px">The same architecture principles — Clean, MVVM/MVI, offline-first, StateFlow — carried into Compose Multiplatform and Flutter.</p>
+        <a class="btn-primary" href="https://github.com/mandeepSingh-Dev" target="_blank" rel="noopener">github.com/mandeepSingh-Dev ↗</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ══ EXPERIENCE ══ -->
   <div class="section-sep"></div>
   <section class="experience-section" id="experience">
@@ -2862,9 +2966,11 @@ private val callback = object : BluetoothGattCallback() {
           <li>Followed clean architecture, applied efficient state management, and used Proguard/R8 for code optimization. Enhanced Build Gradle speed and applied Cold/Warm/Hot launch time optimization.</li>
           <li>Implemented Room Database caching, WorkManager for background tasks, MotionLayout animations, and Google Maps API — ensuring memory efficiency and responsiveness.</li>
           <li>Mentored junior developers, conducted code reviews, and optimized Compose re-compositions. Led BLE scanning, GATT service handling, and Bluetooth permission management (Android 12+).</li>
+          <li>Engineered shared cross-platform business logic, Ktor networking and Room persistence with Kotlin Multiplatform &amp; Compose Multiplatform — expect/actual bridges and dual-platform debugging across Android Studio and Xcode.</li>
+          <li>Built and maintained production Flutter (Dart) applications using GetX for reactive state management, modular routing and dependency injection.</li>
         </ul>
         <div class="exp-extra">
-          <div><div class="lb">Products</div><div class="chips"><span class="chip">15+ production applications</span><span class="chip">Chat · calls · payments</span><span class="chip">BLE / IoT</span></div></div>
+          <div><div class="lb">Products</div><div class="chips"><span class="chip">15+ production applications</span><span class="chip">Chat · calls · payments</span><span class="chip">BLE / IoT</span><span class="chip">KMP / CMP</span><span class="chip">Flutter</span></div></div>
           <div><div class="lb">Ownership</div><div class="chips"><span class="chip">Architecture</span><span class="chip">Feature development</span><span class="chip">SDK integrations</span><span class="chip">Performance</span><span class="chip">Code reviews</span><span class="chip">Mentoring</span></div></div>
           <div><div class="lb">Key impact</div><ul class="exp-impact"><li>Real-time communication shipped end to end</li><li>BLE integrations on Android 12+</li><li>Payment systems (Razorpay / Stripe)</li><li>Offline-first &amp; background workflows</li><li>Compose modernisation &amp; recomposition tuning</li></ul></div>
         </div>
@@ -3218,6 +3324,10 @@ Spring · Gestures · Canvas · Lottie</pre>
         { label: 'Agora SDK',         cat: 'tool', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#00B4FF" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3A8 8 0 0 0 4 12M17.7 6.3A8 8 0 0 1 20 12"/></svg>' },
         { label: 'BLE / GATT',        cat: 'tool', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#00B4FF" stroke-width="1.8"><path d="M8 12a4 4 0 0 1 8 0M5 9a7 7 0 0 1 14 0"/></svg>' },
         { label: 'Google Maps SDK',   cat: 'tool', icon: '<svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#4285F4"/><circle cx="12" cy="9" r="2.5" fill="white"/></svg>' },
+        { label: 'Kotlin Multiplatform', cat: 'lang', icon: '<svg viewBox="0 0 24 24" fill="none"><path d="M2 2h20L12 12 22 22H2V2z" fill="#7F52FF"/><circle cx="18" cy="18" r="3" fill="#00B4FF"/></svg>' },
+        { label: 'Compose Multiplatform', cat: 'ui', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#7F52FF" stroke-width="1.8"><rect x="2" y="4" width="9" height="16" rx="2"/><rect x="13" y="4" width="9" height="16" rx="2"/></svg>' },
+        { label: 'Flutter',           cat: 'ui',   icon: '<svg viewBox="0 0 24 24" fill="#02569B"><path d="M14 3L4 13l3 3L20 3h-6z"/><path d="M14 12l-5 5 5 5h6l-5-5 5-5h-6z" fill="#13B9FD"/></svg>' },
+        { label: 'Dart',              cat: 'lang', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#0175C2" stroke-width="1.8"><path d="M4 8l8-6 8 6v8l-8 6-8-6z"/></svg>' },
       ],
       track2: [
         { label: 'MVVM',                  cat: 'arch', icon: '<svg viewBox="0 0 24 24" fill="#e63c2f"><rect x="2" y="3" width="8" height="8" rx="1"/><rect x="14" y="3" width="8" height="8" rx="1" opacity=".5"/><rect x="2" y="14" width="8" height="8" rx="1" opacity=".5"/><rect x="14" y="14" width="8" height="8" rx="1" opacity=".25"/></svg>' },
@@ -3234,6 +3344,11 @@ Spring · Gestures · Canvas · Lottie</pre>
         { label: 'Compose Animations', cat: 'ui', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#00B4FF" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg>' },
         { label: 'Navigation Component', cat: 'ui', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#00B4FF" stroke-width="1.8"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>' },
         { label: 'OpenAI APIs',           cat: 'tool', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#10A37F" stroke-width="1.8"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4v8M8 10h8"/></svg>' },
+        { label: 'Ktor Client',           cat: 'tool', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#7F52FF" stroke-width="1.8"><path d="M3 12h18M12 3v18"/></svg>' },
+        { label: 'expect / actual',       cat: 'arch', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#e63c2f" stroke-width="1.8"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>' },
+        { label: 'Koin',                  cat: 'arch', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#e63c2f" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/></svg>' },
+        { label: 'GetX (Flutter)',        cat: 'arch', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#13B9FD" stroke-width="1.8"><path d="M4 4l16 16M20 4L4 20"/></svg>' },
+        { label: 'Xcode / iOS builds',    cat: 'tool', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>' },
       ],
       track3: [
         { label: 'Agile / Scrum',                  cat: 'soft', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.8"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.03-5"/></svg>' },
